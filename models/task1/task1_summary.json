@@ -1,0 +1,23 @@
+{
+  "task": "task1",
+  "best_model": "LogReg",
+  "mode": "FoldBagged",
+  "n_fold_models": 5,
+  "calibrated": false,
+  "thresholds": {
+    "high_risk": 0.54,
+    "low_risk": 0.46
+  },
+  "cv_f1_macro": 0.587,
+  "cv_f1_std": 0.1187,
+  "TEST_accuracy": 0.8566,
+  "TEST_f1_macro": 0.8537,
+  "TEST_precision": 0.8556,
+  "TEST_recall": 0.8523,
+  "classes": [
+    "high_risk",
+    "low_risk"
+  ],
+  "n_features": 1205,
+  "timestamp": "2026-06-21T04:49:06.162389Z"
+}

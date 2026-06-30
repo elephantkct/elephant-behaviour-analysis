@@ -1,0 +1,205 @@
+# Project definitions (do not edit)
+Task: ElephantBehaviorV2
+scorer: yash
+date: Jun1
+multianimalproject: false
+identity:
+
+
+# Project path (change when moving around)
+project_path: E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01
+
+
+# Default DeepLabCut engine to use for shuffle creation (either pytorch or tensorflow)
+engine: tensorflow
+
+
+# Annotation data set configuration (and individual video cropping parameters)
+video_sets:
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_01.mp4:
+    crop: 0, 1080, 0, 1920
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_02.mp4:
+    crop: 0, 720, 0, 1280
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_03.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_04.mp4:
+    crop: 0, 1080, 0, 1894
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_05.mp4:
+    crop: 0, 360, 0, 450
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_06.mp4:
+    crop: 0, 350, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_07.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_08.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_09.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_10.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_11.mp4:
+    crop: 0, 360, 0, 360
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_12.mp4:
+    crop: 0, 720, 0, 1280
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_13.mp4:
+    crop: 0, 360, 0, 480
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_14.mp4:
+    crop: 0, 1920, 0, 1080
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_15.mp4:
+    crop: 0, 480, 0, 864
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_16.mp4:
+    crop: 0, 720, 0, 1280
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_17.mp4:
+    crop: 0, 1080, 0, 1920
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_18.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_19.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_20.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_21.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_22.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_23.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_24.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_25.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_26.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_27.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_28.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_29.mp4:
+    crop: 0, 360, 0, 360
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_30.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_31.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_32.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_33.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_34.mp4:
+    crop: 0, 360, 0, 636
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_35.mp4:
+    crop: 0, 358, 0, 640
+  ? E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_43DLC_Resnet50_ElephantBehaviorV2Jun1shuffle1_snapshot_best-130_p60_labeled.mp4
+  : crop: 0, 720, 0, 1280
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_50.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_51.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_52.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_53.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_54.mp4:
+    crop: 0, 640, 0, 360
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_55.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_56.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_57.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_58.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_59.mp4:
+    crop: 0, 202, 0, 360
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_60.mp4:
+    crop: 0, 360, 0, 640
+  E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\videos\video_61.mp4:
+    crop: 0, 360, 0, 640
+bodyparts:
+- head
+- trunk_base
+- trunk_tip
+- left_ear
+- right_ear
+- body_center
+- front_left_foot
+- front_right_foot
+- rear_left_foot
+- rear_right_foot
+- tail_base
+
+
+# Fraction of video to start/stop when extracting frames for labeling/refinement
+
+
+# Fraction of video to start/stop when extracting frames for labeling/refinement
+
+
+# Fraction of video to start/stop when extracting frames for labeling/refinement
+
+
+# Fraction of video to start/stop when extracting frames for labeling/refinement
+
+
+# Fraction of video to start/stop when extracting frames for labeling/refinement
+start: 0
+stop: 1
+numframes2pick: 20
+
+
+# Plotting configuration
+skeleton:
+- - head
+  - trunk_base
+- - trunk_base
+  - trunk_tip
+- - head
+  - left_ear
+- - head
+  - right_ear
+- - head
+  - body_center
+- - body_center
+  - front_left_foot
+- - body_center
+  - front_right_foot
+- - body_center
+  - rear_left_foot
+- - body_center
+  - rear_right_foot
+- - body_center
+  - tail_base
+skeleton_color: black
+pcutoff: 0.6
+dotsize: 20
+alphavalue: 0.7
+colormap: rainbow
+
+
+# Training,Evaluation and Analysis configuration
+TrainingFraction:
+- 0.95
+iteration: 0
+default_net_type: resnet_50
+default_augmenter: default
+snapshotindex: -1
+detector_snapshotindex: -1
+batch_size: 8
+detector_batch_size: 1
+
+
+# Cropping Parameters (for analysis and outlier frame detection)
+cropping: false
+#if cropping is true for analysis, then set the values here:
+x1: 0
+x2: 640
+y1: 277
+y2: 624
+
+
+# Refinement configuration (parameters from annotation dataset configuration also relevant in this stage)
+corner2move2:
+- 50
+- 50
+move2corner: true
+
+
+# Conversion tables to fine-tune SuperAnimal weights
+SuperAnimalConversionTables:

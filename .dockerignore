@@ -1,0 +1,15 @@
+datasets/
+videos/
+outputs/
+temp/
+*.mp4
+*.avi
+*.jpg
+*.jpeg
+*.png
+.git/
+.gitignore
+__pycache__/
+*.pyc
+.vscode/
+README.md

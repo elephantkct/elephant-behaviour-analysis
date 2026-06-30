@@ -1,0 +1,30 @@
+dataset: E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01
+dataset_type: multi-animal-imgaug
+num_joints: 11
+all_joints:
+- - 0
+- - 1
+- - 2
+- - 3
+- - 4
+- - 5
+- - 6
+- - 7
+- - 8
+- - 9
+- - 10
+all_joints_names:
+- head
+- trunk_base
+- trunk_tip
+- left_ear
+- right_ear
+- body_center
+- front_left_foot
+- front_right_foot
+- rear_left_foot
+- rear_right_foot
+- tail_base
+net_type: resnet_50
+global_scale: 1
+scoremap_dir: test

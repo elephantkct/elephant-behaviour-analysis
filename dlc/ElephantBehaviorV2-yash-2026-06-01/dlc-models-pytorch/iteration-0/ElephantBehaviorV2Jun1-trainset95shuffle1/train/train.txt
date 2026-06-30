@@ -1,0 +1,1345 @@
+2026-06-02 14:39:40 Training with configuration:
+2026-06-02 14:39:40 data:
+2026-06-02 14:39:40   bbox_margin: 20
+2026-06-02 14:39:40   colormode: RGB
+2026-06-02 14:39:40   inference:
+2026-06-02 14:39:40     normalize_images: True
+2026-06-02 14:39:40   train:
+2026-06-02 14:39:40     affine:
+2026-06-02 14:39:40       p: 0.5
+2026-06-02 14:39:40       rotation: 30
+2026-06-02 14:39:40       scaling: [0.5, 1.25]
+2026-06-02 14:39:40       translation: 0
+2026-06-02 14:39:40     crop_sampling:
+2026-06-02 14:39:40       width: 448
+2026-06-02 14:39:40       height: 448
+2026-06-02 14:39:40       max_shift: 0.1
+2026-06-02 14:39:40       method: hybrid
+2026-06-02 14:39:40     gaussian_noise: 12.75
+2026-06-02 14:39:40     motion_blur: True
+2026-06-02 14:39:40     normalize_images: True
+2026-06-02 14:39:40 device: auto
+2026-06-02 14:39:40 inference:
+2026-06-02 14:39:40   multithreading:
+2026-06-02 14:39:40     enabled: True
+2026-06-02 14:39:40     queue_length: 4
+2026-06-02 14:39:40     timeout: 30.0
+2026-06-02 14:39:40   compile:
+2026-06-02 14:39:40     enabled: False
+2026-06-02 14:39:40     backend: inductor
+2026-06-02 14:39:40   autocast:
+2026-06-02 14:39:40     enabled: False
+2026-06-02 14:39:40 metadata:
+2026-06-02 14:39:40   project_path: E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01
+2026-06-02 14:39:40   pose_config_path: E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\dlc-models-pytorch\iteration-0\ElephantBehaviorV2Jun1-trainset95shuffle1\train\pytorch_config.yaml
+2026-06-02 14:39:40   bodyparts: ['head', 'trunk_base', 'trunk_tip', 'left_ear', 'right_ear', 'body_center', 'front_left_foot', 'front_right_foot', 'rear_left_foot', 'rear_right_foot', 'tail_base']
+2026-06-02 14:39:40   unique_bodyparts: []
+2026-06-02 14:39:40   individuals: ['animal']
+2026-06-02 14:39:40   with_identity: None
+2026-06-02 14:39:40 method: bu
+2026-06-02 14:39:40 model:
+2026-06-02 14:39:40   backbone:
+2026-06-02 14:39:40     type: ResNet
+2026-06-02 14:39:40     model_name: resnet50_gn
+2026-06-02 14:39:40     output_stride: 16
+2026-06-02 14:39:40     freeze_bn_stats: False
+2026-06-02 14:39:40     freeze_bn_weights: False
+2026-06-02 14:39:40   backbone_output_channels: 2048
+2026-06-02 14:39:40   heads:
+2026-06-02 14:39:40     bodypart:
+2026-06-02 14:39:40       type: HeatmapHead
+2026-06-02 14:39:40       weight_init: normal
+2026-06-02 14:39:40       predictor:
+2026-06-02 14:39:40         type: HeatmapPredictor
+2026-06-02 14:39:40         apply_sigmoid: False
+2026-06-02 14:39:40         clip_scores: True
+2026-06-02 14:39:40         location_refinement: True
+2026-06-02 14:39:40         locref_std: 7.2801
+2026-06-02 14:39:40       target_generator:
+2026-06-02 14:39:40         type: HeatmapGaussianGenerator
+2026-06-02 14:39:40         num_heatmaps: 11
+2026-06-02 14:39:40         pos_dist_thresh: 17
+2026-06-02 14:39:40         heatmap_mode: KEYPOINT
+2026-06-02 14:39:40         gradient_masking: False
+2026-06-02 14:39:40         generate_locref: True
+2026-06-02 14:39:40         locref_std: 7.2801
+2026-06-02 14:39:40       criterion:
+2026-06-02 14:39:40         heatmap:
+2026-06-02 14:39:40           type: WeightedMSECriterion
+2026-06-02 14:39:40           weight: 1.0
+2026-06-02 14:39:40         locref:
+2026-06-02 14:39:40           type: WeightedHuberCriterion
+2026-06-02 14:39:40           weight: 0.05
+2026-06-02 14:39:40       heatmap_config:
+2026-06-02 14:39:40         channels: [2048, 11]
+2026-06-02 14:39:40         kernel_size: [3]
+2026-06-02 14:39:40         strides: [2]
+2026-06-02 14:39:40       locref_config:
+2026-06-02 14:39:40         channels: [2048, 22]
+2026-06-02 14:39:40         kernel_size: [3]
+2026-06-02 14:39:40         strides: [2]
+2026-06-02 14:39:40 net_type: resnet_50
+2026-06-02 14:39:40 runner:
+2026-06-02 14:39:40   type: PoseTrainingRunner
+2026-06-02 14:39:40   gpus: None
+2026-06-02 14:39:40   key_metric: test.mAP
+2026-06-02 14:39:40   key_metric_asc: True
+2026-06-02 14:39:40   eval_interval: 10
+2026-06-02 14:39:40   optimizer:
+2026-06-02 14:39:40     type: AdamW
+2026-06-02 14:39:40     params:
+2026-06-02 14:39:40       lr: 0.0005
+2026-06-02 14:39:40   scheduler:
+2026-06-02 14:39:40     type: LRListScheduler
+2026-06-02 14:39:40     params:
+2026-06-02 14:39:40       lr_list: [[0.0001], [1e-05]]
+2026-06-02 14:39:40       milestones: [90, 120]
+2026-06-02 14:39:40   snapshots:
+2026-06-02 14:39:40     max_snapshots: 5
+2026-06-02 14:39:40     save_epochs: 50
+2026-06-02 14:39:40     save_optimizer_state: False
+2026-06-02 14:39:40 train_settings:
+2026-06-02 14:39:40   batch_size: 8
+2026-06-02 14:39:40   dataloader_workers: 0
+2026-06-02 14:39:40   dataloader_pin_memory: False
+2026-06-02 14:39:40   display_iters: 1000
+2026-06-02 14:39:40   epochs: 200
+2026-06-02 14:39:40   seed: 42
+2026-06-02 14:39:41 Loading pretrained weights from Hugging Face hub (timm/resnet50_gn.a1h_in1k)
+2026-06-02 14:39:41 HTTP Request: HEAD https://huggingface.co/timm/resnet50_gn.a1h_in1k/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-06-02 14:39:41 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-02 14:39:42 HTTP Request: GET https://huggingface.co/api/models/timm/resnet50_gn.a1h_in1k/xet-read-token/b5b1dcfc1a526af275ec440b8d697c66c90a98b1 "HTTP/1.1 200 OK"
+2026-06-02 14:39:52 [timm/resnet50_gn.a1h_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2026-06-02 14:39:52 Data Transforms:
+2026-06-02 14:39:52   Training:   Compose([
+  Affine(always_apply=False, p=0.5, interpolation=1, mask_interpolation=0, cval=0, mode=0, scale={'x': (0.5, 1.25), 'y': (0.5, 1.25)}, translate_percent=None, translate_px={'x': (0, 0), 'y': (0, 0)}, rotate=(-30, 30), fit_output=False, shear={'x': (0.0, 0.0), 'y': (0.0, 0.0)}, cval_mask=0, keep_ratio=True, rotate_method='largest_box'),
+  PadIfNeeded(always_apply=True, p=1.0, min_height=448, min_width=448, pad_height_divisor=None, pad_width_divisor=None, position=PositionType.CENTER, border_mode=0, value=None, mask_value=None),
+  KeypointAwareCrop(always_apply=True, p=1.0, width=448, height=448, max_shift=0.1, crop_sampling='hybrid'),
+  MotionBlur(always_apply=False, p=0.5, blur_limit=(3, 7), allow_shifted=True),
+  GaussNoise(always_apply=False, p=0.5, var_limit=(0, 162.5625), per_channel=True, mean=0),
+  Normalize(always_apply=False, p=1.0, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], max_pixel_value=255.0),
+], p=1.0, bbox_params={'format': 'coco', 'label_fields': ['bbox_labels'], 'min_area': 0.0, 'min_visibility': 0.0, 'min_width': 0.0, 'min_height': 0.0, 'check_each_transform': True}, keypoint_params={'format': 'xy', 'label_fields': ['class_labels'], 'remove_invisible': False, 'angle_in_degrees': True, 'check_each_transform': True}, additional_targets={}, is_check_shapes=True)
+2026-06-02 14:39:52   Validation: Compose([
+  Normalize(always_apply=False, p=1.0, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], max_pixel_value=255.0),
+], p=1.0, bbox_params={'format': 'coco', 'label_fields': ['bbox_labels'], 'min_area': 0.0, 'min_visibility': 0.0, 'min_width': 0.0, 'min_height': 0.0, 'check_each_transform': True}, keypoint_params={'format': 'xy', 'label_fields': ['class_labels'], 'remove_invisible': False, 'angle_in_degrees': True, 'check_each_transform': True}, additional_targets={}, is_check_shapes=True)
+2026-06-02 14:39:52 Using 152 images and 9 for testing
+2026-06-02 14:39:52 
+Starting pose model training...
+--------------------------------------------------
+2026-06-02 14:41:19 Epoch 1/200 (lr=0.0005), train loss 0.01542
+2026-06-02 14:42:30 Exiting...
+2026-06-02 15:43:45 Training with configuration:
+2026-06-02 15:43:45 data:
+2026-06-02 15:43:45   bbox_margin: 20
+2026-06-02 15:43:45   colormode: RGB
+2026-06-02 15:43:45   inference:
+2026-06-02 15:43:45     normalize_images: True
+2026-06-02 15:43:45   train:
+2026-06-02 15:43:45     affine:
+2026-06-02 15:43:45       p: 0.5
+2026-06-02 15:43:45       rotation: 30
+2026-06-02 15:43:45       scaling: [0.5, 1.25]
+2026-06-02 15:43:45       translation: 0
+2026-06-02 15:43:45     crop_sampling:
+2026-06-02 15:43:45       width: 448
+2026-06-02 15:43:45       height: 448
+2026-06-02 15:43:45       max_shift: 0.1
+2026-06-02 15:43:45       method: hybrid
+2026-06-02 15:43:45     gaussian_noise: 12.75
+2026-06-02 15:43:45     motion_blur: True
+2026-06-02 15:43:45     normalize_images: True
+2026-06-02 15:43:45 device: auto
+2026-06-02 15:43:45 inference:
+2026-06-02 15:43:45   multithreading:
+2026-06-02 15:43:45     enabled: True
+2026-06-02 15:43:45     queue_length: 4
+2026-06-02 15:43:45     timeout: 30.0
+2026-06-02 15:43:45   compile:
+2026-06-02 15:43:45     enabled: False
+2026-06-02 15:43:45     backend: inductor
+2026-06-02 15:43:45   autocast:
+2026-06-02 15:43:45     enabled: False
+2026-06-02 15:43:45 metadata:
+2026-06-02 15:43:45   project_path: E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01
+2026-06-02 15:43:45   pose_config_path: E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\dlc-models-pytorch\iteration-0\ElephantBehaviorV2Jun1-trainset95shuffle1\train\pytorch_config.yaml
+2026-06-02 15:43:45   bodyparts: ['head', 'trunk_base', 'trunk_tip', 'left_ear', 'right_ear', 'body_center', 'front_left_foot', 'front_right_foot', 'rear_left_foot', 'rear_right_foot', 'tail_base']
+2026-06-02 15:43:45   unique_bodyparts: []
+2026-06-02 15:43:45   individuals: ['animal']
+2026-06-02 15:43:45   with_identity: None
+2026-06-02 15:43:45 method: bu
+2026-06-02 15:43:45 model:
+2026-06-02 15:43:45   backbone:
+2026-06-02 15:43:45     type: ResNet
+2026-06-02 15:43:45     model_name: resnet50_gn
+2026-06-02 15:43:45     output_stride: 16
+2026-06-02 15:43:45     freeze_bn_stats: False
+2026-06-02 15:43:45     freeze_bn_weights: False
+2026-06-02 15:43:45   backbone_output_channels: 2048
+2026-06-02 15:43:45   heads:
+2026-06-02 15:43:45     bodypart:
+2026-06-02 15:43:45       type: HeatmapHead
+2026-06-02 15:43:45       weight_init: normal
+2026-06-02 15:43:45       predictor:
+2026-06-02 15:43:45         type: HeatmapPredictor
+2026-06-02 15:43:45         apply_sigmoid: False
+2026-06-02 15:43:45         clip_scores: True
+2026-06-02 15:43:45         location_refinement: True
+2026-06-02 15:43:45         locref_std: 7.2801
+2026-06-02 15:43:45       target_generator:
+2026-06-02 15:43:45         type: HeatmapGaussianGenerator
+2026-06-02 15:43:45         num_heatmaps: 11
+2026-06-02 15:43:45         pos_dist_thresh: 17
+2026-06-02 15:43:45         heatmap_mode: KEYPOINT
+2026-06-02 15:43:45         gradient_masking: False
+2026-06-02 15:43:45         generate_locref: True
+2026-06-02 15:43:45         locref_std: 7.2801
+2026-06-02 15:43:45       criterion:
+2026-06-02 15:43:45         heatmap:
+2026-06-02 15:43:45           type: WeightedMSECriterion
+2026-06-02 15:43:45           weight: 1.0
+2026-06-02 15:43:45         locref:
+2026-06-02 15:43:45           type: WeightedHuberCriterion
+2026-06-02 15:43:45           weight: 0.05
+2026-06-02 15:43:45       heatmap_config:
+2026-06-02 15:43:45         channels: [2048, 11]
+2026-06-02 15:43:45         kernel_size: [3]
+2026-06-02 15:43:45         strides: [2]
+2026-06-02 15:43:45       locref_config:
+2026-06-02 15:43:45         channels: [2048, 22]
+2026-06-02 15:43:45         kernel_size: [3]
+2026-06-02 15:43:45         strides: [2]
+2026-06-02 15:43:45 net_type: resnet_50
+2026-06-02 15:43:45 runner:
+2026-06-02 15:43:45   type: PoseTrainingRunner
+2026-06-02 15:43:45   gpus: None
+2026-06-02 15:43:45   key_metric: test.mAP
+2026-06-02 15:43:45   key_metric_asc: True
+2026-06-02 15:43:45   eval_interval: 10
+2026-06-02 15:43:45   optimizer:
+2026-06-02 15:43:45     type: AdamW
+2026-06-02 15:43:45     params:
+2026-06-02 15:43:45       lr: 0.0005
+2026-06-02 15:43:45   scheduler:
+2026-06-02 15:43:45     type: LRListScheduler
+2026-06-02 15:43:45     params:
+2026-06-02 15:43:45       lr_list: [[0.0001], [1e-05]]
+2026-06-02 15:43:45       milestones: [90, 120]
+2026-06-02 15:43:45   snapshots:
+2026-06-02 15:43:45     max_snapshots: 5
+2026-06-02 15:43:45     save_epochs: 50
+2026-06-02 15:43:45     save_optimizer_state: False
+2026-06-02 15:43:45 train_settings:
+2026-06-02 15:43:45   batch_size: 8
+2026-06-02 15:43:45   dataloader_workers: 0
+2026-06-02 15:43:45   dataloader_pin_memory: False
+2026-06-02 15:43:45   display_iters: 1000
+2026-06-02 15:43:45   epochs: 200
+2026-06-02 15:43:45   seed: 42
+2026-06-02 15:43:45 Loading pretrained weights from Hugging Face hub (timm/resnet50_gn.a1h_in1k)
+2026-06-02 15:43:46 HTTP Request: HEAD https://huggingface.co/timm/resnet50_gn.a1h_in1k/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-06-02 15:43:46 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-02 15:43:46 [timm/resnet50_gn.a1h_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2026-06-02 15:43:46 Loading existing CSV data from E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\dlc-models-pytorch\iteration-0\ElephantBehaviorV2Jun1-trainset95shuffle1\train\learning_stats.csv
+2026-06-02 15:43:46 Data Transforms:
+2026-06-02 15:43:46   Training:   Compose([
+  Affine(always_apply=False, p=0.5, interpolation=1, mask_interpolation=0, cval=0, mode=0, scale={'x': (0.5, 1.25), 'y': (0.5, 1.25)}, translate_percent=None, translate_px={'x': (0, 0), 'y': (0, 0)}, rotate=(-30, 30), fit_output=False, shear={'x': (0.0, 0.0), 'y': (0.0, 0.0)}, cval_mask=0, keep_ratio=True, rotate_method='largest_box'),
+  PadIfNeeded(always_apply=True, p=1.0, min_height=448, min_width=448, pad_height_divisor=None, pad_width_divisor=None, position=PositionType.CENTER, border_mode=0, value=None, mask_value=None),
+  KeypointAwareCrop(always_apply=True, p=1.0, width=448, height=448, max_shift=0.1, crop_sampling='hybrid'),
+  MotionBlur(always_apply=False, p=0.5, blur_limit=(3, 7), allow_shifted=True),
+  GaussNoise(always_apply=False, p=0.5, var_limit=(0, 162.5625), per_channel=True, mean=0),
+  Normalize(always_apply=False, p=1.0, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], max_pixel_value=255.0),
+], p=1.0, bbox_params={'format': 'coco', 'label_fields': ['bbox_labels'], 'min_area': 0.0, 'min_visibility': 0.0, 'min_width': 0.0, 'min_height': 0.0, 'check_each_transform': True}, keypoint_params={'format': 'xy', 'label_fields': ['class_labels'], 'remove_invisible': False, 'angle_in_degrees': True, 'check_each_transform': True}, additional_targets={}, is_check_shapes=True)
+2026-06-02 15:43:46   Validation: Compose([
+  Normalize(always_apply=False, p=1.0, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], max_pixel_value=255.0),
+], p=1.0, bbox_params={'format': 'coco', 'label_fields': ['bbox_labels'], 'min_area': 0.0, 'min_visibility': 0.0, 'min_width': 0.0, 'min_height': 0.0, 'check_each_transform': True}, keypoint_params={'format': 'xy', 'label_fields': ['class_labels'], 'remove_invisible': False, 'angle_in_degrees': True, 'check_each_transform': True}, additional_targets={}, is_check_shapes=True)
+2026-06-02 15:43:47 Using 152 images and 9 for testing
+2026-06-02 15:43:47 
+Starting pose model training...
+--------------------------------------------------
+2026-06-02 15:43:52 Epoch 1/200 (lr=0.0005), train loss 0.01543, GPU: 3736.0/12287.5 MiB
+2026-06-02 15:43:57 Epoch 2/200 (lr=0.0005), train loss 0.01439, GPU: 3736.0/12287.5 MiB
+2026-06-02 15:44:03 Epoch 3/200 (lr=0.0005), train loss 0.01311, GPU: 3736.0/12287.5 MiB
+2026-06-02 15:44:07 Epoch 4/200 (lr=0.0005), train loss 0.01195, GPU: 3736.0/12287.5 MiB
+2026-06-02 15:44:11 Epoch 5/200 (lr=0.0005), train loss 0.01054, GPU: 3736.0/12287.5 MiB
+2026-06-02 15:44:15 Epoch 6/200 (lr=0.0005), train loss 0.00931, GPU: 3736.0/12287.5 MiB
+2026-06-02 15:44:19 Epoch 7/200 (lr=0.0005), train loss 0.00887, GPU: 3736.0/12287.5 MiB
+2026-06-02 15:44:23 Epoch 8/200 (lr=0.0005), train loss 0.00818, GPU: 3736.0/12287.5 MiB
+2026-06-02 15:44:28 Epoch 9/200 (lr=0.0005), train loss 0.00772, GPU: 3736.0/12287.5 MiB
+2026-06-02 15:44:32 Training for epoch 10 done, starting evaluation
+2026-06-02 15:44:33 Epoch 10/200 (lr=0.0005), train loss 0.00746, valid loss 0.01061, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:44:33 Model performance:
+2026-06-02 15:44:33   metrics/test.rmse:         166.46
+2026-06-02 15:44:33   metrics/test.rmse_pcutoff:    nan
+2026-06-02 15:44:33   metrics/test.mAP:           16.83
+2026-06-02 15:44:33   metrics/test.mAR:           16.67
+2026-06-02 15:44:37 Epoch 11/200 (lr=0.0005), train loss 0.00720, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:44:41 Epoch 12/200 (lr=0.0005), train loss 0.00700, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:44:45 Epoch 13/200 (lr=0.0005), train loss 0.00638, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:44:49 Epoch 14/200 (lr=0.0005), train loss 0.00619, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:44:53 Epoch 15/200 (lr=0.0005), train loss 0.00582, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:44:57 Epoch 16/200 (lr=0.0005), train loss 0.00590, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:02 Epoch 17/200 (lr=0.0005), train loss 0.00560, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:06 Epoch 18/200 (lr=0.0005), train loss 0.00519, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:10 Epoch 19/200 (lr=0.0005), train loss 0.00522, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:14 Training for epoch 20 done, starting evaluation
+2026-06-02 15:45:14 Epoch 20/200 (lr=0.0005), train loss 0.00499, valid loss 0.00926, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:14 Model performance:
+2026-06-02 15:45:14   metrics/test.rmse:         124.51
+2026-06-02 15:45:14   metrics/test.rmse_pcutoff:   6.73
+2026-06-02 15:45:14   metrics/test.mAP:           28.34
+2026-06-02 15:45:14   metrics/test.mAR:           28.89
+2026-06-02 15:45:19 Epoch 21/200 (lr=0.0005), train loss 0.00492, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:23 Epoch 22/200 (lr=0.0005), train loss 0.00485, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:27 Epoch 23/200 (lr=0.0005), train loss 0.00444, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:31 Epoch 24/200 (lr=0.0005), train loss 0.00450, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:35 Epoch 25/200 (lr=0.0005), train loss 0.00457, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:39 Epoch 26/200 (lr=0.0005), train loss 0.00435, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:43 Epoch 27/200 (lr=0.0005), train loss 0.00399, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:47 Epoch 28/200 (lr=0.0005), train loss 0.00398, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:52 Epoch 29/200 (lr=0.0005), train loss 0.00407, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:56 Training for epoch 30 done, starting evaluation
+2026-06-02 15:45:56 Epoch 30/200 (lr=0.0005), train loss 0.00390, valid loss 0.00921, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:45:56 Model performance:
+2026-06-02 15:45:56   metrics/test.rmse:         147.35
+2026-06-02 15:45:56   metrics/test.rmse_pcutoff:   8.20
+2026-06-02 15:45:56   metrics/test.mAP:           21.07
+2026-06-02 15:45:56   metrics/test.mAR:           24.44
+2026-06-02 15:46:00 Epoch 31/200 (lr=0.0005), train loss 0.00397, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:04 Epoch 32/200 (lr=0.0005), train loss 0.00364, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:08 Epoch 33/200 (lr=0.0005), train loss 0.00358, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:13 Epoch 34/200 (lr=0.0005), train loss 0.00362, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:17 Epoch 35/200 (lr=0.0005), train loss 0.00380, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:21 Epoch 36/200 (lr=0.0005), train loss 0.00331, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:25 Epoch 37/200 (lr=0.0005), train loss 0.00364, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:29 Epoch 38/200 (lr=0.0005), train loss 0.00335, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:33 Epoch 39/200 (lr=0.0005), train loss 0.00315, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:37 Training for epoch 40 done, starting evaluation
+2026-06-02 15:46:37 Epoch 40/200 (lr=0.0005), train loss 0.00311, valid loss 0.00864, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:37 Model performance:
+2026-06-02 15:46:37   metrics/test.rmse:         142.70
+2026-06-02 15:46:37   metrics/test.rmse_pcutoff:   4.43
+2026-06-02 15:46:37   metrics/test.mAP:           32.59
+2026-06-02 15:46:37   metrics/test.mAR:           34.44
+2026-06-02 15:46:42 Epoch 41/200 (lr=0.0005), train loss 0.00338, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:46 Epoch 42/200 (lr=0.0005), train loss 0.00312, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:50 Epoch 43/200 (lr=0.0005), train loss 0.00327, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:54 Epoch 44/200 (lr=0.0005), train loss 0.00299, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:46:58 Epoch 45/200 (lr=0.0005), train loss 0.00308, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:02 Epoch 46/200 (lr=0.0005), train loss 0.00273, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:06 Epoch 47/200 (lr=0.0005), train loss 0.00309, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:11 Epoch 48/200 (lr=0.0005), train loss 0.00287, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:15 Epoch 49/200 (lr=0.0005), train loss 0.00262, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:19 Training for epoch 50 done, starting evaluation
+2026-06-02 15:47:19 Epoch 50/200 (lr=0.0005), train loss 0.00277, valid loss 0.00892, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:19 Model performance:
+2026-06-02 15:47:19   metrics/test.rmse:         148.82
+2026-06-02 15:47:19   metrics/test.rmse_pcutoff:  16.55
+2026-06-02 15:47:19   metrics/test.mAP:           32.77
+2026-06-02 15:47:19   metrics/test.mAR:           35.56
+2026-06-02 15:47:24 Epoch 51/200 (lr=0.0005), train loss 0.00259, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:28 Epoch 52/200 (lr=0.0005), train loss 0.00277, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:32 Epoch 53/200 (lr=0.0005), train loss 0.00270, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:36 Epoch 54/200 (lr=0.0005), train loss 0.00255, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:40 Epoch 55/200 (lr=0.0005), train loss 0.00292, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:44 Epoch 56/200 (lr=0.0005), train loss 0.00260, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:48 Epoch 57/200 (lr=0.0005), train loss 0.00261, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:53 Epoch 58/200 (lr=0.0005), train loss 0.00261, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:47:57 Epoch 59/200 (lr=0.0005), train loss 0.00285, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:01 Training for epoch 60 done, starting evaluation
+2026-06-02 15:48:02 Epoch 60/200 (lr=0.0005), train loss 0.00245, valid loss 0.00834, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:02 Model performance:
+2026-06-02 15:48:02   metrics/test.rmse:         138.51
+2026-06-02 15:48:02   metrics/test.rmse_pcutoff:   8.60
+2026-06-02 15:48:02   metrics/test.mAP:           33.21
+2026-06-02 15:48:02   metrics/test.mAR:           34.44
+2026-06-02 15:48:06 Epoch 61/200 (lr=0.0005), train loss 0.00271, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:10 Epoch 62/200 (lr=0.0005), train loss 0.00244, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:14 Epoch 63/200 (lr=0.0005), train loss 0.00247, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:18 Epoch 64/200 (lr=0.0005), train loss 0.00231, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:22 Epoch 65/200 (lr=0.0005), train loss 0.00239, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:27 Epoch 66/200 (lr=0.0005), train loss 0.00252, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:31 Epoch 67/200 (lr=0.0005), train loss 0.00238, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:35 Epoch 68/200 (lr=0.0005), train loss 0.00236, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:39 Epoch 69/200 (lr=0.0005), train loss 0.00210, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:43 Training for epoch 70 done, starting evaluation
+2026-06-02 15:48:44 Epoch 70/200 (lr=0.0005), train loss 0.00197, valid loss 0.00836, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:44 Model performance:
+2026-06-02 15:48:44   metrics/test.rmse:         122.04
+2026-06-02 15:48:44   metrics/test.rmse_pcutoff:   7.13
+2026-06-02 15:48:44   metrics/test.mAP:           39.38
+2026-06-02 15:48:44   metrics/test.mAR:           40.00
+2026-06-02 15:48:48 Epoch 71/200 (lr=0.0005), train loss 0.00221, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:52 Epoch 72/200 (lr=0.0005), train loss 0.00227, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:48:56 Epoch 73/200 (lr=0.0005), train loss 0.00212, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:01 Epoch 74/200 (lr=0.0005), train loss 0.00221, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:05 Epoch 75/200 (lr=0.0005), train loss 0.00207, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:09 Epoch 76/200 (lr=0.0005), train loss 0.00228, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:13 Epoch 77/200 (lr=0.0005), train loss 0.00227, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:17 Epoch 78/200 (lr=0.0005), train loss 0.00234, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:22 Epoch 79/200 (lr=0.0005), train loss 0.00210, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:26 Training for epoch 80 done, starting evaluation
+2026-06-02 15:49:26 Epoch 80/200 (lr=0.0005), train loss 0.00224, valid loss 0.00818, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:26 Model performance:
+2026-06-02 15:49:26   metrics/test.rmse:         128.59
+2026-06-02 15:49:26   metrics/test.rmse_pcutoff:  16.97
+2026-06-02 15:49:26   metrics/test.mAP:           38.38
+2026-06-02 15:49:26   metrics/test.mAR:           38.89
+2026-06-02 15:49:30 Epoch 81/200 (lr=0.0005), train loss 0.00210, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:34 Epoch 82/200 (lr=0.0005), train loss 0.00207, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:39 Epoch 83/200 (lr=0.0005), train loss 0.00207, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:43 Epoch 84/200 (lr=0.0005), train loss 0.00205, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:47 Epoch 85/200 (lr=0.0005), train loss 0.00208, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:51 Epoch 86/200 (lr=0.0005), train loss 0.00194, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:55 Epoch 87/200 (lr=0.0005), train loss 0.00203, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:49:59 Epoch 88/200 (lr=0.0005), train loss 0.00195, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:03 Epoch 89/200 (lr=0.0005), train loss 0.00180, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:08 Training for epoch 90 done, starting evaluation
+2026-06-02 15:50:08 Epoch 90/200 (lr=0.0001), train loss 0.00186, valid loss 0.00811, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:08 Model performance:
+2026-06-02 15:50:08   metrics/test.rmse:         114.81
+2026-06-02 15:50:08   metrics/test.rmse_pcutoff:   9.52
+2026-06-02 15:50:08   metrics/test.mAP:           45.08
+2026-06-02 15:50:08   metrics/test.mAR:           46.67
+2026-06-02 15:50:12 Epoch 91/200 (lr=0.0001), train loss 0.00178, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:16 Epoch 92/200 (lr=0.0001), train loss 0.00155, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:21 Epoch 93/200 (lr=0.0001), train loss 0.00155, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:25 Epoch 94/200 (lr=0.0001), train loss 0.00144, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:29 Epoch 95/200 (lr=0.0001), train loss 0.00135, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:33 Epoch 96/200 (lr=0.0001), train loss 0.00132, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:37 Epoch 97/200 (lr=0.0001), train loss 0.00129, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:42 Epoch 98/200 (lr=0.0001), train loss 0.00132, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:46 Epoch 99/200 (lr=0.0001), train loss 0.00136, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:50 Training for epoch 100 done, starting evaluation
+2026-06-02 15:50:50 Epoch 100/200 (lr=0.0001), train loss 0.00147, valid loss 0.00799, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:50 Model performance:
+2026-06-02 15:50:50   metrics/test.rmse:         132.17
+2026-06-02 15:50:50   metrics/test.rmse_pcutoff:  10.65
+2026-06-02 15:50:50   metrics/test.mAP:           40.97
+2026-06-02 15:50:50   metrics/test.mAR:           42.22
+2026-06-02 15:50:54 Epoch 101/200 (lr=0.0001), train loss 0.00130, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:50:59 Epoch 102/200 (lr=0.0001), train loss 0.00138, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:03 Epoch 103/200 (lr=0.0001), train loss 0.00115, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:07 Epoch 104/200 (lr=0.0001), train loss 0.00131, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:12 Epoch 105/200 (lr=0.0001), train loss 0.00130, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:16 Epoch 106/200 (lr=0.0001), train loss 0.00131, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:20 Epoch 107/200 (lr=0.0001), train loss 0.00132, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:25 Epoch 108/200 (lr=0.0001), train loss 0.00126, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:29 Epoch 109/200 (lr=0.0001), train loss 0.00129, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:33 Training for epoch 110 done, starting evaluation
+2026-06-02 15:51:33 Epoch 110/200 (lr=0.0001), train loss 0.00111, valid loss 0.00802, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:33 Model performance:
+2026-06-02 15:51:33   metrics/test.rmse:         138.53
+2026-06-02 15:51:33   metrics/test.rmse_pcutoff:  11.25
+2026-06-02 15:51:33   metrics/test.mAP:           48.45
+2026-06-02 15:51:33   metrics/test.mAR:           50.00
+2026-06-02 15:51:37 Epoch 111/200 (lr=0.0001), train loss 0.00113, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:42 Epoch 112/200 (lr=0.0001), train loss 0.00117, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:46 Epoch 113/200 (lr=0.0001), train loss 0.00129, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:50 Epoch 114/200 (lr=0.0001), train loss 0.00116, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:54 Epoch 115/200 (lr=0.0001), train loss 0.00119, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:51:58 Epoch 116/200 (lr=0.0001), train loss 0.00110, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:03 Epoch 117/200 (lr=0.0001), train loss 0.00124, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:07 Epoch 118/200 (lr=0.0001), train loss 0.00111, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:11 Epoch 119/200 (lr=0.0001), train loss 0.00124, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:15 Training for epoch 120 done, starting evaluation
+2026-06-02 15:52:15 Epoch 120/200 (lr=1e-05), train loss 0.00108, valid loss 0.00792, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:15 Model performance:
+2026-06-02 15:52:15   metrics/test.rmse:         112.59
+2026-06-02 15:52:15   metrics/test.rmse_pcutoff:  10.28
+2026-06-02 15:52:15   metrics/test.mAP:           45.43
+2026-06-02 15:52:15   metrics/test.mAR:           45.56
+2026-06-02 15:52:20 Epoch 121/200 (lr=1e-05), train loss 0.00122, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:24 Epoch 122/200 (lr=1e-05), train loss 0.00117, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:28 Epoch 123/200 (lr=1e-05), train loss 0.00105, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:32 Epoch 124/200 (lr=1e-05), train loss 0.00128, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:36 Epoch 125/200 (lr=1e-05), train loss 0.00115, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:41 Epoch 126/200 (lr=1e-05), train loss 0.00127, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:45 Epoch 127/200 (lr=1e-05), train loss 0.00109, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:49 Epoch 128/200 (lr=1e-05), train loss 0.00120, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:53 Epoch 129/200 (lr=1e-05), train loss 0.00116, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:57 Training for epoch 130 done, starting evaluation
+2026-06-02 15:52:57 Epoch 130/200 (lr=1e-05), train loss 0.00119, valid loss 0.00786, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:52:57 Model performance:
+2026-06-02 15:52:57   metrics/test.rmse:         108.25
+2026-06-02 15:52:57   metrics/test.rmse_pcutoff:  10.53
+2026-06-02 15:52:57   metrics/test.mAP:           44.23
+2026-06-02 15:52:57   metrics/test.mAR:           45.56
+2026-06-02 15:53:02 Epoch 131/200 (lr=1e-05), train loss 0.00108, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:06 Epoch 132/200 (lr=1e-05), train loss 0.00115, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:10 Epoch 133/200 (lr=1e-05), train loss 0.00094, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:14 Epoch 134/200 (lr=1e-05), train loss 0.00099, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:19 Epoch 135/200 (lr=1e-05), train loss 0.00107, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:23 Epoch 136/200 (lr=1e-05), train loss 0.00095, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:27 Epoch 137/200 (lr=1e-05), train loss 0.00111, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:31 Epoch 138/200 (lr=1e-05), train loss 0.00105, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:35 Epoch 139/200 (lr=1e-05), train loss 0.00104, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:39 Training for epoch 140 done, starting evaluation
+2026-06-02 15:53:40 Epoch 140/200 (lr=1e-05), train loss 0.00102, valid loss 0.00781, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:40 Model performance:
+2026-06-02 15:53:40   metrics/test.rmse:         108.46
+2026-06-02 15:53:40   metrics/test.rmse_pcutoff:  10.25
+2026-06-02 15:53:40   metrics/test.mAP:           45.18
+2026-06-02 15:53:40   metrics/test.mAR:           46.67
+2026-06-02 15:53:44 Epoch 141/200 (lr=1e-05), train loss 0.00114, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:48 Epoch 142/200 (lr=1e-05), train loss 0.00101, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:52 Epoch 143/200 (lr=1e-05), train loss 0.00104, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:53:56 Epoch 144/200 (lr=1e-05), train loss 0.00107, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:01 Epoch 145/200 (lr=1e-05), train loss 0.00098, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:05 Epoch 146/200 (lr=1e-05), train loss 0.00105, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:09 Epoch 147/200 (lr=1e-05), train loss 0.00102, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:13 Epoch 148/200 (lr=1e-05), train loss 0.00100, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:18 Epoch 149/200 (lr=1e-05), train loss 0.00110, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:22 Training for epoch 150 done, starting evaluation
+2026-06-02 15:54:22 Epoch 150/200 (lr=1e-05), train loss 0.00116, valid loss 0.00779, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:22 Model performance:
+2026-06-02 15:54:22   metrics/test.rmse:         109.11
+2026-06-02 15:54:22   metrics/test.rmse_pcutoff:  10.42
+2026-06-02 15:54:22   metrics/test.mAP:           43.11
+2026-06-02 15:54:22   metrics/test.mAR:           44.44
+2026-06-02 15:54:27 Epoch 151/200 (lr=1e-05), train loss 0.00102, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:31 Epoch 152/200 (lr=1e-05), train loss 0.00093, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:35 Epoch 153/200 (lr=1e-05), train loss 0.00093, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:39 Epoch 154/200 (lr=1e-05), train loss 0.00105, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:44 Epoch 155/200 (lr=1e-05), train loss 0.00106, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:48 Epoch 156/200 (lr=1e-05), train loss 0.00101, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:52 Epoch 157/200 (lr=1e-05), train loss 0.00112, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:54:56 Epoch 158/200 (lr=1e-05), train loss 0.00121, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:00 Epoch 159/200 (lr=1e-05), train loss 0.00105, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:05 Training for epoch 160 done, starting evaluation
+2026-06-02 15:55:05 Epoch 160/200 (lr=1e-05), train loss 0.00112, valid loss 0.00774, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:05 Model performance:
+2026-06-02 15:55:05   metrics/test.rmse:         113.17
+2026-06-02 15:55:05   metrics/test.rmse_pcutoff:  10.24
+2026-06-02 15:55:05   metrics/test.mAP:           41.92
+2026-06-02 15:55:05   metrics/test.mAR:           44.44
+2026-06-02 15:55:09 Epoch 161/200 (lr=1e-05), train loss 0.00118, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:13 Epoch 162/200 (lr=1e-05), train loss 0.00106, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:17 Epoch 163/200 (lr=1e-05), train loss 0.00108, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:22 Epoch 164/200 (lr=1e-05), train loss 0.00097, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:26 Epoch 165/200 (lr=1e-05), train loss 0.00100, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:30 Epoch 166/200 (lr=1e-05), train loss 0.00105, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:34 Epoch 167/200 (lr=1e-05), train loss 0.00112, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:38 Epoch 168/200 (lr=1e-05), train loss 0.00104, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:42 Epoch 169/200 (lr=1e-05), train loss 0.00112, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:46 Training for epoch 170 done, starting evaluation
+2026-06-02 15:55:47 Epoch 170/200 (lr=1e-05), train loss 0.00114, valid loss 0.00776, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:47 Model performance:
+2026-06-02 15:55:47   metrics/test.rmse:         114.31
+2026-06-02 15:55:47   metrics/test.rmse_pcutoff:  10.43
+2026-06-02 15:55:47   metrics/test.mAP:           43.80
+2026-06-02 15:55:47   metrics/test.mAR:           45.56
+2026-06-02 15:55:51 Epoch 171/200 (lr=1e-05), train loss 0.00100, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:55 Epoch 172/200 (lr=1e-05), train loss 0.00104, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:55:59 Epoch 173/200 (lr=1e-05), train loss 0.00092, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:04 Epoch 174/200 (lr=1e-05), train loss 0.00108, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:08 Epoch 175/200 (lr=1e-05), train loss 0.00107, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:12 Epoch 176/200 (lr=1e-05), train loss 0.00105, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:16 Epoch 177/200 (lr=1e-05), train loss 0.00095, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:20 Epoch 178/200 (lr=1e-05), train loss 0.00097, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:25 Epoch 179/200 (lr=1e-05), train loss 0.00092, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:29 Training for epoch 180 done, starting evaluation
+2026-06-02 15:56:29 Epoch 180/200 (lr=1e-05), train loss 0.00114, valid loss 0.00778, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:29 Model performance:
+2026-06-02 15:56:29   metrics/test.rmse:         122.72
+2026-06-02 15:56:29   metrics/test.rmse_pcutoff:  10.34
+2026-06-02 15:56:29   metrics/test.mAP:           41.92
+2026-06-02 15:56:29   metrics/test.mAR:           44.44
+2026-06-02 15:56:33 Epoch 181/200 (lr=1e-05), train loss 0.00096, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:37 Epoch 182/200 (lr=1e-05), train loss 0.00102, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:42 Epoch 183/200 (lr=1e-05), train loss 0.00107, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:46 Epoch 184/200 (lr=1e-05), train loss 0.00108, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:50 Epoch 185/200 (lr=1e-05), train loss 0.00103, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:54 Epoch 186/200 (lr=1e-05), train loss 0.00104, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:56:58 Epoch 187/200 (lr=1e-05), train loss 0.00107, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:03 Epoch 188/200 (lr=1e-05), train loss 0.00108, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:07 Epoch 189/200 (lr=1e-05), train loss 0.00103, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:11 Training for epoch 190 done, starting evaluation
+2026-06-02 15:57:11 Epoch 190/200 (lr=1e-05), train loss 0.00115, valid loss 0.00773, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:11 Model performance:
+2026-06-02 15:57:11   metrics/test.rmse:         120.37
+2026-06-02 15:57:11   metrics/test.rmse_pcutoff:  10.24
+2026-06-02 15:57:11   metrics/test.mAP:           43.15
+2026-06-02 15:57:11   metrics/test.mAR:           45.56
+2026-06-02 15:57:15 Epoch 191/200 (lr=1e-05), train loss 0.00100, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:20 Epoch 192/200 (lr=1e-05), train loss 0.00088, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:24 Epoch 193/200 (lr=1e-05), train loss 0.00103, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:28 Epoch 194/200 (lr=1e-05), train loss 0.00119, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:32 Epoch 195/200 (lr=1e-05), train loss 0.00098, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:36 Epoch 196/200 (lr=1e-05), train loss 0.00110, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:41 Epoch 197/200 (lr=1e-05), train loss 0.00099, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:45 Epoch 198/200 (lr=1e-05), train loss 0.00090, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:49 Epoch 199/200 (lr=1e-05), train loss 0.00101, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:53 Training for epoch 200 done, starting evaluation
+2026-06-02 15:57:53 Epoch 200/200 (lr=1e-05), train loss 0.00110, valid loss 0.00772, GPU: 3992.0/12287.5 MiB
+2026-06-02 15:57:53 Model performance:
+2026-06-02 15:57:53   metrics/test.rmse:         110.29
+2026-06-02 15:57:53   metrics/test.rmse_pcutoff:  10.29
+2026-06-02 15:57:53   metrics/test.mAP:           44.95
+2026-06-02 15:57:53   metrics/test.mAR:           47.78
+2026-06-03 10:43:44 Training with configuration:
+2026-06-03 10:43:44 data:
+2026-06-03 10:43:44   bbox_margin: 20
+2026-06-03 10:43:44   colormode: RGB
+2026-06-03 10:43:44   inference:
+2026-06-03 10:43:44     normalize_images: True
+2026-06-03 10:43:44   train:
+2026-06-03 10:43:44     affine:
+2026-06-03 10:43:44       p: 0.5
+2026-06-03 10:43:44       rotation: 30
+2026-06-03 10:43:44       scaling: [0.5, 1.25]
+2026-06-03 10:43:44       translation: 0
+2026-06-03 10:43:44     crop_sampling:
+2026-06-03 10:43:44       width: 448
+2026-06-03 10:43:44       height: 448
+2026-06-03 10:43:44       max_shift: 0.1
+2026-06-03 10:43:44       method: hybrid
+2026-06-03 10:43:44     gaussian_noise: 12.75
+2026-06-03 10:43:44     motion_blur: True
+2026-06-03 10:43:44     normalize_images: True
+2026-06-03 10:43:44 device: auto
+2026-06-03 10:43:44 inference:
+2026-06-03 10:43:44   multithreading:
+2026-06-03 10:43:44     enabled: True
+2026-06-03 10:43:44     queue_length: 4
+2026-06-03 10:43:44     timeout: 30.0
+2026-06-03 10:43:44   compile:
+2026-06-03 10:43:44     enabled: False
+2026-06-03 10:43:44     backend: inductor
+2026-06-03 10:43:44   autocast:
+2026-06-03 10:43:44     enabled: False
+2026-06-03 10:43:44 metadata:
+2026-06-03 10:43:44   project_path: E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01
+2026-06-03 10:43:44   pose_config_path: E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\dlc-models-pytorch\iteration-0\ElephantBehaviorV2Jun1-trainset95shuffle1\train\pytorch_config.yaml
+2026-06-03 10:43:44   bodyparts: ['head', 'trunk_base', 'trunk_tip', 'left_ear', 'right_ear', 'body_center', 'front_left_foot', 'front_right_foot', 'rear_left_foot', 'rear_right_foot', 'tail_base']
+2026-06-03 10:43:44   unique_bodyparts: []
+2026-06-03 10:43:44   individuals: ['animal']
+2026-06-03 10:43:44   with_identity: None
+2026-06-03 10:43:44 method: bu
+2026-06-03 10:43:44 model:
+2026-06-03 10:43:44   backbone:
+2026-06-03 10:43:44     type: ResNet
+2026-06-03 10:43:44     model_name: resnet50_gn
+2026-06-03 10:43:44     output_stride: 16
+2026-06-03 10:43:44     freeze_bn_stats: False
+2026-06-03 10:43:44     freeze_bn_weights: False
+2026-06-03 10:43:44   backbone_output_channels: 2048
+2026-06-03 10:43:44   heads:
+2026-06-03 10:43:44     bodypart:
+2026-06-03 10:43:44       type: HeatmapHead
+2026-06-03 10:43:44       weight_init: normal
+2026-06-03 10:43:44       predictor:
+2026-06-03 10:43:44         type: HeatmapPredictor
+2026-06-03 10:43:44         apply_sigmoid: False
+2026-06-03 10:43:44         clip_scores: True
+2026-06-03 10:43:44         location_refinement: True
+2026-06-03 10:43:44         locref_std: 7.2801
+2026-06-03 10:43:44       target_generator:
+2026-06-03 10:43:44         type: HeatmapGaussianGenerator
+2026-06-03 10:43:44         num_heatmaps: 11
+2026-06-03 10:43:44         pos_dist_thresh: 17
+2026-06-03 10:43:44         heatmap_mode: KEYPOINT
+2026-06-03 10:43:44         gradient_masking: False
+2026-06-03 10:43:44         generate_locref: True
+2026-06-03 10:43:44         locref_std: 7.2801
+2026-06-03 10:43:44       criterion:
+2026-06-03 10:43:44         heatmap:
+2026-06-03 10:43:44           type: WeightedMSECriterion
+2026-06-03 10:43:44           weight: 1.0
+2026-06-03 10:43:44         locref:
+2026-06-03 10:43:44           type: WeightedHuberCriterion
+2026-06-03 10:43:44           weight: 0.05
+2026-06-03 10:43:44       heatmap_config:
+2026-06-03 10:43:44         channels: [2048, 11]
+2026-06-03 10:43:44         kernel_size: [3]
+2026-06-03 10:43:44         strides: [2]
+2026-06-03 10:43:44       locref_config:
+2026-06-03 10:43:44         channels: [2048, 22]
+2026-06-03 10:43:44         kernel_size: [3]
+2026-06-03 10:43:44         strides: [2]
+2026-06-03 10:43:44 net_type: resnet_50
+2026-06-03 10:43:44 runner:
+2026-06-03 10:43:44   type: PoseTrainingRunner
+2026-06-03 10:43:44   gpus: None
+2026-06-03 10:43:44   key_metric: test.mAP
+2026-06-03 10:43:44   key_metric_asc: True
+2026-06-03 10:43:44   eval_interval: 10
+2026-06-03 10:43:44   optimizer:
+2026-06-03 10:43:44     type: AdamW
+2026-06-03 10:43:44     params:
+2026-06-03 10:43:44       lr: 0.0005
+2026-06-03 10:43:44   scheduler:
+2026-06-03 10:43:44     type: LRListScheduler
+2026-06-03 10:43:44     params:
+2026-06-03 10:43:44       lr_list: [[0.0001], [1e-05]]
+2026-06-03 10:43:44       milestones: [90, 120]
+2026-06-03 10:43:44   snapshots:
+2026-06-03 10:43:44     max_snapshots: 5
+2026-06-03 10:43:44     save_epochs: 100
+2026-06-03 10:43:44     save_optimizer_state: False
+2026-06-03 10:43:44 train_settings:
+2026-06-03 10:43:44   batch_size: 5
+2026-06-03 10:43:44   dataloader_workers: 0
+2026-06-03 10:43:44   dataloader_pin_memory: False
+2026-06-03 10:43:44   display_iters: 1000
+2026-06-03 10:43:44   epochs: 400
+2026-06-03 10:43:44   seed: 42
+2026-06-03 10:43:44 Loading pretrained weights from Hugging Face hub (timm/resnet50_gn.a1h_in1k)
+2026-06-03 10:43:44 HTTP Request: HEAD https://huggingface.co/timm/resnet50_gn.a1h_in1k/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-06-03 10:43:44 [timm/resnet50_gn.a1h_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2026-06-03 10:43:46 Loading existing CSV data from E:\DLC_project\ElephantBehaviorV2-yash-2026-06-01\dlc-models-pytorch\iteration-0\ElephantBehaviorV2Jun1-trainset95shuffle1\train\learning_stats.csv
+2026-06-03 10:43:46 Data Transforms:
+2026-06-03 10:43:46   Training:   Compose([
+  Affine(always_apply=False, p=0.5, interpolation=1, mask_interpolation=0, cval=0, mode=0, scale={'x': (0.5, 1.25), 'y': (0.5, 1.25)}, translate_percent=None, translate_px={'x': (0, 0), 'y': (0, 0)}, rotate=(-30, 30), fit_output=False, shear={'x': (0.0, 0.0), 'y': (0.0, 0.0)}, cval_mask=0, keep_ratio=True, rotate_method='largest_box'),
+  PadIfNeeded(always_apply=True, p=1.0, min_height=448, min_width=448, pad_height_divisor=None, pad_width_divisor=None, position=PositionType.CENTER, border_mode=0, value=None, mask_value=None),
+  KeypointAwareCrop(always_apply=True, p=1.0, width=448, height=448, max_shift=0.1, crop_sampling='hybrid'),
+  MotionBlur(always_apply=False, p=0.5, blur_limit=(3, 7), allow_shifted=True),
+  GaussNoise(always_apply=False, p=0.5, var_limit=(0, 162.5625), per_channel=True, mean=0),
+  Normalize(always_apply=False, p=1.0, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], max_pixel_value=255.0),
+], p=1.0, bbox_params={'format': 'coco', 'label_fields': ['bbox_labels'], 'min_area': 0.0, 'min_visibility': 0.0, 'min_width': 0.0, 'min_height': 0.0, 'check_each_transform': True}, keypoint_params={'format': 'xy', 'label_fields': ['class_labels'], 'remove_invisible': False, 'angle_in_degrees': True, 'check_each_transform': True}, additional_targets={}, is_check_shapes=True)
+2026-06-03 10:43:46   Validation: Compose([
+  Normalize(always_apply=False, p=1.0, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], max_pixel_value=255.0),
+], p=1.0, bbox_params={'format': 'coco', 'label_fields': ['bbox_labels'], 'min_area': 0.0, 'min_visibility': 0.0, 'min_width': 0.0, 'min_height': 0.0, 'check_each_transform': True}, keypoint_params={'format': 'xy', 'label_fields': ['class_labels'], 'remove_invisible': False, 'angle_in_degrees': True, 'check_each_transform': True}, additional_targets={}, is_check_shapes=True)
+2026-06-03 10:43:46 Using 241 images and 13 for testing
+2026-06-03 10:43:46 
+Starting pose model training...
+--------------------------------------------------
+2026-06-03 10:43:55 Epoch 1/400 (lr=0.0005), train loss 0.01419, GPU: 2430.0/12287.5 MiB
+2026-06-03 10:44:02 Epoch 2/400 (lr=0.0005), train loss 0.01165, GPU: 2430.0/12287.5 MiB
+2026-06-03 10:44:09 Epoch 3/400 (lr=0.0005), train loss 0.00992, GPU: 2430.0/12287.5 MiB
+2026-06-03 10:44:16 Epoch 4/400 (lr=0.0005), train loss 0.00903, GPU: 2430.0/12287.5 MiB
+2026-06-03 10:44:23 Epoch 5/400 (lr=0.0005), train loss 0.00865, GPU: 2430.0/12287.5 MiB
+2026-06-03 10:44:31 Epoch 6/400 (lr=0.0005), train loss 0.00833, GPU: 2430.0/12287.5 MiB
+2026-06-03 10:44:38 Epoch 7/400 (lr=0.0005), train loss 0.00800, GPU: 2430.0/12287.5 MiB
+2026-06-03 10:44:45 Epoch 8/400 (lr=0.0005), train loss 0.00744, GPU: 2430.0/12287.5 MiB
+2026-06-03 10:44:52 Epoch 9/400 (lr=0.0005), train loss 0.00753, GPU: 2430.0/12287.5 MiB
+2026-06-03 10:44:59 Training for epoch 10 done, starting evaluation
+2026-06-03 10:45:00 Epoch 10/400 (lr=0.0005), train loss 0.00707, valid loss 0.00961, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:45:00 Model performance:
+2026-06-03 10:45:00   metrics/test.rmse:         151.66
+2026-06-03 10:45:00   metrics/test.rmse_pcutoff:   6.55
+2026-06-03 10:45:00   metrics/test.mAP:           20.84
+2026-06-03 10:45:00   metrics/test.mAR:           27.69
+2026-06-03 10:45:08 Epoch 11/400 (lr=0.0005), train loss 0.00677, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:45:15 Epoch 12/400 (lr=0.0005), train loss 0.00642, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:45:22 Epoch 13/400 (lr=0.0005), train loss 0.00617, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:45:30 Epoch 14/400 (lr=0.0005), train loss 0.00625, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:45:37 Epoch 15/400 (lr=0.0005), train loss 0.00620, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:45:44 Epoch 16/400 (lr=0.0005), train loss 0.00631, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:45:51 Epoch 17/400 (lr=0.0005), train loss 0.00571, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:45:58 Epoch 18/400 (lr=0.0005), train loss 0.00550, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:46:05 Epoch 19/400 (lr=0.0005), train loss 0.00548, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:46:13 Training for epoch 20 done, starting evaluation
+2026-06-03 10:46:13 Epoch 20/400 (lr=0.0005), train loss 0.00503, valid loss 0.00864, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:46:13 Model performance:
+2026-06-03 10:46:13   metrics/test.rmse:         100.04
+2026-06-03 10:46:13   metrics/test.rmse_pcutoff:   8.55
+2026-06-03 10:46:13   metrics/test.mAP:           28.43
+2026-06-03 10:46:13   metrics/test.mAR:           33.08
+2026-06-03 10:46:20 Epoch 21/400 (lr=0.0005), train loss 0.00512, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:46:28 Epoch 22/400 (lr=0.0005), train loss 0.00498, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:46:35 Epoch 23/400 (lr=0.0005), train loss 0.00483, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:46:42 Epoch 24/400 (lr=0.0005), train loss 0.00467, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:46:49 Epoch 25/400 (lr=0.0005), train loss 0.00438, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:46:56 Epoch 26/400 (lr=0.0005), train loss 0.00456, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:47:03 Epoch 27/400 (lr=0.0005), train loss 0.00429, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:47:10 Epoch 28/400 (lr=0.0005), train loss 0.00448, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:47:18 Epoch 29/400 (lr=0.0005), train loss 0.00451, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:47:25 Training for epoch 30 done, starting evaluation
+2026-06-03 10:47:25 Epoch 30/400 (lr=0.0005), train loss 0.00433, valid loss 0.00887, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:47:25 Model performance:
+2026-06-03 10:47:25   metrics/test.rmse:         103.71
+2026-06-03 10:47:25   metrics/test.rmse_pcutoff:  17.12
+2026-06-03 10:47:25   metrics/test.mAP:           41.59
+2026-06-03 10:47:25   metrics/test.mAR:           43.08
+2026-06-03 10:47:33 Epoch 31/400 (lr=0.0005), train loss 0.00423, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:47:40 Epoch 32/400 (lr=0.0005), train loss 0.00427, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:47:47 Epoch 33/400 (lr=0.0005), train loss 0.00435, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:47:54 Epoch 34/400 (lr=0.0005), train loss 0.00393, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:48:01 Epoch 35/400 (lr=0.0005), train loss 0.00387, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:48:09 Epoch 36/400 (lr=0.0005), train loss 0.00373, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:48:17 Epoch 37/400 (lr=0.0005), train loss 0.00369, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:48:24 Epoch 38/400 (lr=0.0005), train loss 0.00365, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:48:31 Epoch 39/400 (lr=0.0005), train loss 0.00381, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:48:39 Training for epoch 40 done, starting evaluation
+2026-06-03 10:48:40 Epoch 40/400 (lr=0.0005), train loss 0.00371, valid loss 0.00804, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:48:40 Model performance:
+2026-06-03 10:48:40   metrics/test.rmse:          85.15
+2026-06-03 10:48:40   metrics/test.rmse_pcutoff:   6.88
+2026-06-03 10:48:40   metrics/test.mAP:           47.43
+2026-06-03 10:48:40   metrics/test.mAR:           50.77
+2026-06-03 10:48:48 Epoch 41/400 (lr=0.0005), train loss 0.00377, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:48:55 Epoch 42/400 (lr=0.0005), train loss 0.00402, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:49:03 Epoch 43/400 (lr=0.0005), train loss 0.00355, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:49:10 Epoch 44/400 (lr=0.0005), train loss 0.00340, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:49:18 Epoch 45/400 (lr=0.0005), train loss 0.00345, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:49:25 Epoch 46/400 (lr=0.0005), train loss 0.00338, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:49:33 Epoch 47/400 (lr=0.0005), train loss 0.00341, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:49:40 Epoch 48/400 (lr=0.0005), train loss 0.00319, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:49:47 Epoch 49/400 (lr=0.0005), train loss 0.00338, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:49:54 Training for epoch 50 done, starting evaluation
+2026-06-03 10:49:55 Epoch 50/400 (lr=0.0005), train loss 0.00333, valid loss 0.00812, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:49:55 Model performance:
+2026-06-03 10:49:55   metrics/test.rmse:          83.26
+2026-06-03 10:49:55   metrics/test.rmse_pcutoff:   7.65
+2026-06-03 10:49:55   metrics/test.mAP:           39.14
+2026-06-03 10:49:55   metrics/test.mAR:           43.08
+2026-06-03 10:50:02 Epoch 51/400 (lr=0.0005), train loss 0.00357, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:50:09 Epoch 52/400 (lr=0.0005), train loss 0.00338, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:50:17 Epoch 53/400 (lr=0.0005), train loss 0.00311, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:50:24 Epoch 54/400 (lr=0.0005), train loss 0.00287, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:50:31 Epoch 55/400 (lr=0.0005), train loss 0.00278, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:50:39 Epoch 56/400 (lr=0.0005), train loss 0.00288, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:50:46 Epoch 57/400 (lr=0.0005), train loss 0.00296, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:50:53 Epoch 58/400 (lr=0.0005), train loss 0.00295, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:51:01 Epoch 59/400 (lr=0.0005), train loss 0.00289, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:51:08 Training for epoch 60 done, starting evaluation
+2026-06-03 10:51:09 Epoch 60/400 (lr=0.0005), train loss 0.00296, valid loss 0.00816, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:51:09 Model performance:
+2026-06-03 10:51:09   metrics/test.rmse:          76.41
+2026-06-03 10:51:09   metrics/test.rmse_pcutoff:   6.24
+2026-06-03 10:51:09   metrics/test.mAP:           51.14
+2026-06-03 10:51:09   metrics/test.mAR:           54.62
+2026-06-03 10:51:16 Epoch 61/400 (lr=0.0005), train loss 0.00311, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:51:23 Epoch 62/400 (lr=0.0005), train loss 0.00339, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:51:30 Epoch 63/400 (lr=0.0005), train loss 0.00307, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:51:37 Epoch 64/400 (lr=0.0005), train loss 0.00322, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:51:45 Epoch 65/400 (lr=0.0005), train loss 0.00293, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:51:52 Epoch 66/400 (lr=0.0005), train loss 0.00281, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:51:59 Epoch 67/400 (lr=0.0005), train loss 0.00303, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:52:06 Epoch 68/400 (lr=0.0005), train loss 0.00290, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:52:13 Epoch 69/400 (lr=0.0005), train loss 0.00280, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:52:21 Training for epoch 70 done, starting evaluation
+2026-06-03 10:52:21 Epoch 70/400 (lr=0.0005), train loss 0.00250, valid loss 0.00817, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:52:21 Model performance:
+2026-06-03 10:52:21   metrics/test.rmse:          80.60
+2026-06-03 10:52:21   metrics/test.rmse_pcutoff:   6.94
+2026-06-03 10:52:21   metrics/test.mAP:           53.55
+2026-06-03 10:52:21   metrics/test.mAR:           59.23
+2026-06-03 10:52:28 Epoch 71/400 (lr=0.0005), train loss 0.00246, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:52:35 Epoch 72/400 (lr=0.0005), train loss 0.00274, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:52:43 Epoch 73/400 (lr=0.0005), train loss 0.00260, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:52:50 Epoch 74/400 (lr=0.0005), train loss 0.00251, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:52:57 Epoch 75/400 (lr=0.0005), train loss 0.00253, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:53:04 Epoch 76/400 (lr=0.0005), train loss 0.00236, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:53:12 Epoch 77/400 (lr=0.0005), train loss 0.00266, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:53:19 Epoch 78/400 (lr=0.0005), train loss 0.00278, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:53:26 Epoch 79/400 (lr=0.0005), train loss 0.00269, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:53:33 Training for epoch 80 done, starting evaluation
+2026-06-03 10:53:33 Epoch 80/400 (lr=0.0005), train loss 0.00273, valid loss 0.00875, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:53:33 Model performance:
+2026-06-03 10:53:33   metrics/test.rmse:          81.22
+2026-06-03 10:53:33   metrics/test.rmse_pcutoff:  14.93
+2026-06-03 10:53:33   metrics/test.mAP:           48.73
+2026-06-03 10:53:33   metrics/test.mAR:           56.15
+2026-06-03 10:53:40 Epoch 81/400 (lr=0.0005), train loss 0.00257, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:53:48 Epoch 82/400 (lr=0.0005), train loss 0.00257, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:53:55 Epoch 83/400 (lr=0.0005), train loss 0.00258, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:54:02 Epoch 84/400 (lr=0.0005), train loss 0.00235, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:54:09 Epoch 85/400 (lr=0.0005), train loss 0.00274, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:54:16 Epoch 86/400 (lr=0.0005), train loss 0.00243, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:54:23 Epoch 87/400 (lr=0.0005), train loss 0.00241, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:54:31 Epoch 88/400 (lr=0.0005), train loss 0.00234, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:54:38 Epoch 89/400 (lr=0.0005), train loss 0.00213, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:54:45 Training for epoch 90 done, starting evaluation
+2026-06-03 10:54:45 Epoch 90/400 (lr=0.0001), train loss 0.00239, valid loss 0.00793, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:54:45 Model performance:
+2026-06-03 10:54:45   metrics/test.rmse:          72.90
+2026-06-03 10:54:45   metrics/test.rmse_pcutoff:   7.17
+2026-06-03 10:54:45   metrics/test.mAP:           51.08
+2026-06-03 10:54:45   metrics/test.mAR:           54.62
+2026-06-03 10:54:52 Epoch 91/400 (lr=0.0001), train loss 0.00213, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:54:59 Epoch 92/400 (lr=0.0001), train loss 0.00173, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:55:07 Epoch 93/400 (lr=0.0001), train loss 0.00169, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:55:14 Epoch 94/400 (lr=0.0001), train loss 0.00176, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:55:21 Epoch 95/400 (lr=0.0001), train loss 0.00168, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:55:28 Epoch 96/400 (lr=0.0001), train loss 0.00153, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:55:35 Epoch 97/400 (lr=0.0001), train loss 0.00165, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:55:43 Epoch 98/400 (lr=0.0001), train loss 0.00160, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:55:50 Epoch 99/400 (lr=0.0001), train loss 0.00153, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:55:57 Training for epoch 100 done, starting evaluation
+2026-06-03 10:55:58 Epoch 100/400 (lr=0.0001), train loss 0.00162, valid loss 0.00788, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:55:58 Model performance:
+2026-06-03 10:55:58   metrics/test.rmse:          56.32
+2026-06-03 10:55:58   metrics/test.rmse_pcutoff:   9.08
+2026-06-03 10:55:58   metrics/test.mAP:           50.18
+2026-06-03 10:55:58   metrics/test.mAR:           54.62
+2026-06-03 10:56:06 Epoch 101/400 (lr=0.0001), train loss 0.00152, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:56:14 Epoch 102/400 (lr=0.0001), train loss 0.00168, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:56:21 Epoch 103/400 (lr=0.0001), train loss 0.00148, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:56:29 Epoch 104/400 (lr=0.0001), train loss 0.00150, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:56:36 Epoch 105/400 (lr=0.0001), train loss 0.00146, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:56:44 Epoch 106/400 (lr=0.0001), train loss 0.00150, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:56:52 Epoch 107/400 (lr=0.0001), train loss 0.00156, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:56:59 Epoch 108/400 (lr=0.0001), train loss 0.00139, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:57:06 Epoch 109/400 (lr=0.0001), train loss 0.00140, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:57:13 Training for epoch 110 done, starting evaluation
+2026-06-03 10:57:14 Epoch 110/400 (lr=0.0001), train loss 0.00148, valid loss 0.00788, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:57:14 Model performance:
+2026-06-03 10:57:14   metrics/test.rmse:          70.71
+2026-06-03 10:57:14   metrics/test.rmse_pcutoff:   8.59
+2026-06-03 10:57:14   metrics/test.mAP:           55.27
+2026-06-03 10:57:14   metrics/test.mAR:           59.23
+2026-06-03 10:57:21 Epoch 111/400 (lr=0.0001), train loss 0.00149, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:57:28 Epoch 112/400 (lr=0.0001), train loss 0.00142, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:57:35 Epoch 113/400 (lr=0.0001), train loss 0.00137, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:57:43 Epoch 114/400 (lr=0.0001), train loss 0.00136, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:57:50 Epoch 115/400 (lr=0.0001), train loss 0.00153, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:57:57 Epoch 116/400 (lr=0.0001), train loss 0.00142, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:58:04 Epoch 117/400 (lr=0.0001), train loss 0.00126, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:58:12 Epoch 118/400 (lr=0.0001), train loss 0.00134, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:58:19 Epoch 119/400 (lr=0.0001), train loss 0.00157, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:58:26 Training for epoch 120 done, starting evaluation
+2026-06-03 10:58:26 Epoch 120/400 (lr=1e-05), train loss 0.00150, valid loss 0.00802, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:58:26 Model performance:
+2026-06-03 10:58:26   metrics/test.rmse:          57.89
+2026-06-03 10:58:26   metrics/test.rmse_pcutoff:   9.90
+2026-06-03 10:58:26   metrics/test.mAP:           58.43
+2026-06-03 10:58:26   metrics/test.mAR:           63.08
+2026-06-03 10:58:34 Epoch 121/400 (lr=1e-05), train loss 0.00121, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:58:41 Epoch 122/400 (lr=1e-05), train loss 0.00127, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:58:48 Epoch 123/400 (lr=1e-05), train loss 0.00125, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:58:55 Epoch 124/400 (lr=1e-05), train loss 0.00137, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:59:03 Epoch 125/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:59:10 Epoch 126/400 (lr=1e-05), train loss 0.00123, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:59:17 Epoch 127/400 (lr=1e-05), train loss 0.00121, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:59:24 Epoch 128/400 (lr=1e-05), train loss 0.00134, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:59:31 Epoch 129/400 (lr=1e-05), train loss 0.00119, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:59:39 Training for epoch 130 done, starting evaluation
+2026-06-03 10:59:39 Epoch 130/400 (lr=1e-05), train loss 0.00112, valid loss 0.00778, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:59:39 Model performance:
+2026-06-03 10:59:39   metrics/test.rmse:          50.79
+2026-06-03 10:59:39   metrics/test.rmse_pcutoff:   9.77
+2026-06-03 10:59:39   metrics/test.mAP:           62.41
+2026-06-03 10:59:39   metrics/test.mAR:           66.15
+2026-06-03 10:59:46 Epoch 131/400 (lr=1e-05), train loss 0.00127, GPU: 2958.0/12287.5 MiB
+2026-06-03 10:59:53 Epoch 132/400 (lr=1e-05), train loss 0.00121, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:00:00 Epoch 133/400 (lr=1e-05), train loss 0.00119, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:00:07 Epoch 134/400 (lr=1e-05), train loss 0.00120, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:00:14 Epoch 135/400 (lr=1e-05), train loss 0.00124, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:00:22 Epoch 136/400 (lr=1e-05), train loss 0.00140, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:00:29 Epoch 137/400 (lr=1e-05), train loss 0.00125, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:00:36 Epoch 138/400 (lr=1e-05), train loss 0.00117, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:00:44 Epoch 139/400 (lr=1e-05), train loss 0.00123, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:00:51 Training for epoch 140 done, starting evaluation
+2026-06-03 11:00:51 Epoch 140/400 (lr=1e-05), train loss 0.00124, valid loss 0.00776, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:00:51 Model performance:
+2026-06-03 11:00:51   metrics/test.rmse:          59.80
+2026-06-03 11:00:51   metrics/test.rmse_pcutoff:   9.42
+2026-06-03 11:00:51   metrics/test.mAP:           58.93
+2026-06-03 11:00:51   metrics/test.mAR:           63.08
+2026-06-03 11:00:59 Epoch 141/400 (lr=1e-05), train loss 0.00118, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:01:06 Epoch 142/400 (lr=1e-05), train loss 0.00124, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:01:13 Epoch 143/400 (lr=1e-05), train loss 0.00124, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:01:20 Epoch 144/400 (lr=1e-05), train loss 0.00114, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:01:27 Epoch 145/400 (lr=1e-05), train loss 0.00117, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:01:34 Epoch 146/400 (lr=1e-05), train loss 0.00109, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:01:42 Epoch 147/400 (lr=1e-05), train loss 0.00121, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:01:49 Epoch 148/400 (lr=1e-05), train loss 0.00115, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:01:56 Epoch 149/400 (lr=1e-05), train loss 0.00109, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:02:03 Training for epoch 150 done, starting evaluation
+2026-06-03 11:02:04 Epoch 150/400 (lr=1e-05), train loss 0.00123, valid loss 0.00775, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:02:04 Model performance:
+2026-06-03 11:02:04   metrics/test.rmse:          57.44
+2026-06-03 11:02:04   metrics/test.rmse_pcutoff:   9.62
+2026-06-03 11:02:04   metrics/test.mAP:           54.77
+2026-06-03 11:02:04   metrics/test.mAR:           60.00
+2026-06-03 11:02:11 Epoch 151/400 (lr=1e-05), train loss 0.00119, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:02:19 Epoch 152/400 (lr=1e-05), train loss 0.00120, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:02:26 Epoch 153/400 (lr=1e-05), train loss 0.00124, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:02:34 Epoch 154/400 (lr=1e-05), train loss 0.00122, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:02:41 Epoch 155/400 (lr=1e-05), train loss 0.00122, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:02:49 Epoch 156/400 (lr=1e-05), train loss 0.00122, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:02:57 Epoch 157/400 (lr=1e-05), train loss 0.00112, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:03:04 Epoch 158/400 (lr=1e-05), train loss 0.00123, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:03:12 Epoch 159/400 (lr=1e-05), train loss 0.00114, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:03:19 Training for epoch 160 done, starting evaluation
+2026-06-03 11:03:20 Epoch 160/400 (lr=1e-05), train loss 0.00120, valid loss 0.00775, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:03:20 Model performance:
+2026-06-03 11:03:20   metrics/test.rmse:          49.97
+2026-06-03 11:03:20   metrics/test.rmse_pcutoff:   9.58
+2026-06-03 11:03:20   metrics/test.mAP:           57.34
+2026-06-03 11:03:20   metrics/test.mAR:           62.31
+2026-06-03 11:03:27 Epoch 161/400 (lr=1e-05), train loss 0.00125, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:03:35 Epoch 162/400 (lr=1e-05), train loss 0.00121, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:03:42 Epoch 163/400 (lr=1e-05), train loss 0.00130, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:03:49 Epoch 164/400 (lr=1e-05), train loss 0.00135, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:03:57 Epoch 165/400 (lr=1e-05), train loss 0.00115, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:04:04 Epoch 166/400 (lr=1e-05), train loss 0.00127, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:04:11 Epoch 167/400 (lr=1e-05), train loss 0.00111, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:04:18 Epoch 168/400 (lr=1e-05), train loss 0.00105, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:04:25 Epoch 169/400 (lr=1e-05), train loss 0.00114, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:04:32 Training for epoch 170 done, starting evaluation
+2026-06-03 11:04:33 Epoch 170/400 (lr=1e-05), train loss 0.00116, valid loss 0.00777, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:04:33 Model performance:
+2026-06-03 11:04:33   metrics/test.rmse:          55.85
+2026-06-03 11:04:33   metrics/test.rmse_pcutoff:   9.51
+2026-06-03 11:04:33   metrics/test.mAP:           60.31
+2026-06-03 11:04:33   metrics/test.mAR:           63.85
+2026-06-03 11:04:40 Epoch 171/400 (lr=1e-05), train loss 0.00123, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:04:47 Epoch 172/400 (lr=1e-05), train loss 0.00117, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:04:55 Epoch 173/400 (lr=1e-05), train loss 0.00121, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:05:02 Epoch 174/400 (lr=1e-05), train loss 0.00116, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:05:09 Epoch 175/400 (lr=1e-05), train loss 0.00110, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:05:16 Epoch 176/400 (lr=1e-05), train loss 0.00128, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:05:23 Epoch 177/400 (lr=1e-05), train loss 0.00115, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:05:31 Epoch 178/400 (lr=1e-05), train loss 0.00109, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:05:38 Epoch 179/400 (lr=1e-05), train loss 0.00120, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:05:45 Training for epoch 180 done, starting evaluation
+2026-06-03 11:05:46 Epoch 180/400 (lr=1e-05), train loss 0.00111, valid loss 0.00779, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:05:46 Model performance:
+2026-06-03 11:05:46   metrics/test.rmse:          50.65
+2026-06-03 11:05:46   metrics/test.rmse_pcutoff:   9.14
+2026-06-03 11:05:46   metrics/test.mAP:           53.17
+2026-06-03 11:05:46   metrics/test.mAR:           58.46
+2026-06-03 11:05:53 Epoch 181/400 (lr=1e-05), train loss 0.00117, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:06:01 Epoch 182/400 (lr=1e-05), train loss 0.00104, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:06:08 Epoch 183/400 (lr=1e-05), train loss 0.00109, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:06:15 Epoch 184/400 (lr=1e-05), train loss 0.00120, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:06:23 Epoch 185/400 (lr=1e-05), train loss 0.00116, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:06:30 Epoch 186/400 (lr=1e-05), train loss 0.00103, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:06:37 Epoch 187/400 (lr=1e-05), train loss 0.00118, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:06:45 Epoch 188/400 (lr=1e-05), train loss 0.00120, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:06:52 Epoch 189/400 (lr=1e-05), train loss 0.00119, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:06:59 Training for epoch 190 done, starting evaluation
+2026-06-03 11:07:00 Epoch 190/400 (lr=1e-05), train loss 0.00112, valid loss 0.00783, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:07:00 Model performance:
+2026-06-03 11:07:00   metrics/test.rmse:          62.68
+2026-06-03 11:07:00   metrics/test.rmse_pcutoff:   9.45
+2026-06-03 11:07:00   metrics/test.mAP:           56.74
+2026-06-03 11:07:00   metrics/test.mAR:           61.54
+2026-06-03 11:07:07 Epoch 191/400 (lr=1e-05), train loss 0.00112, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:07:15 Epoch 192/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:07:22 Epoch 193/400 (lr=1e-05), train loss 0.00120, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:07:30 Epoch 194/400 (lr=1e-05), train loss 0.00119, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:07:37 Epoch 195/400 (lr=1e-05), train loss 0.00117, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:07:44 Epoch 196/400 (lr=1e-05), train loss 0.00124, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:07:52 Epoch 197/400 (lr=1e-05), train loss 0.00102, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:07:59 Epoch 198/400 (lr=1e-05), train loss 0.00111, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:08:07 Epoch 199/400 (lr=1e-05), train loss 0.00117, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:08:14 Training for epoch 200 done, starting evaluation
+2026-06-03 11:08:14 Epoch 200/400 (lr=1e-05), train loss 0.00130, valid loss 0.00779, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:08:14 Model performance:
+2026-06-03 11:08:14   metrics/test.rmse:          50.45
+2026-06-03 11:08:14   metrics/test.rmse_pcutoff:   9.38
+2026-06-03 11:08:14   metrics/test.mAP:           61.76
+2026-06-03 11:08:14   metrics/test.mAR:           64.62
+2026-06-03 11:08:22 Epoch 201/400 (lr=1e-05), train loss 0.00101, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:08:29 Epoch 202/400 (lr=1e-05), train loss 0.00124, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:08:37 Epoch 203/400 (lr=1e-05), train loss 0.00118, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:08:44 Epoch 204/400 (lr=1e-05), train loss 0.00105, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:08:52 Epoch 205/400 (lr=1e-05), train loss 0.00118, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:08:59 Epoch 206/400 (lr=1e-05), train loss 0.00122, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:09:07 Epoch 207/400 (lr=1e-05), train loss 0.00107, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:09:14 Epoch 208/400 (lr=1e-05), train loss 0.00107, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:09:21 Epoch 209/400 (lr=1e-05), train loss 0.00106, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:09:28 Training for epoch 210 done, starting evaluation
+2026-06-03 11:09:29 Epoch 210/400 (lr=1e-05), train loss 0.00118, valid loss 0.00774, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:09:29 Model performance:
+2026-06-03 11:09:29   metrics/test.rmse:          53.56
+2026-06-03 11:09:29   metrics/test.rmse_pcutoff:   9.49
+2026-06-03 11:09:29   metrics/test.mAP:           60.64
+2026-06-03 11:09:29   metrics/test.mAR:           63.85
+2026-06-03 11:09:36 Epoch 211/400 (lr=1e-05), train loss 0.00115, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:09:44 Epoch 212/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:09:51 Epoch 213/400 (lr=1e-05), train loss 0.00111, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:09:59 Epoch 214/400 (lr=1e-05), train loss 0.00116, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:10:06 Epoch 215/400 (lr=1e-05), train loss 0.00108, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:10:13 Epoch 216/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:10:21 Epoch 217/400 (lr=1e-05), train loss 0.00105, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:10:28 Epoch 218/400 (lr=1e-05), train loss 0.00111, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:10:36 Epoch 219/400 (lr=1e-05), train loss 0.00120, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:10:43 Training for epoch 220 done, starting evaluation
+2026-06-03 11:10:43 Epoch 220/400 (lr=1e-05), train loss 0.00113, valid loss 0.00786, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:10:43 Model performance:
+2026-06-03 11:10:43   metrics/test.rmse:          45.15
+2026-06-03 11:10:43   metrics/test.rmse_pcutoff:   9.63
+2026-06-03 11:10:43   metrics/test.mAP:           61.77
+2026-06-03 11:10:43   metrics/test.mAR:           65.38
+2026-06-03 11:10:51 Epoch 221/400 (lr=1e-05), train loss 0.00120, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:10:58 Epoch 222/400 (lr=1e-05), train loss 0.00104, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:11:05 Epoch 223/400 (lr=1e-05), train loss 0.00106, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:11:12 Epoch 224/400 (lr=1e-05), train loss 0.00121, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:11:19 Epoch 225/400 (lr=1e-05), train loss 0.00109, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:11:26 Epoch 226/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:11:33 Epoch 227/400 (lr=1e-05), train loss 0.00115, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:11:41 Epoch 228/400 (lr=1e-05), train loss 0.00101, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:11:48 Epoch 229/400 (lr=1e-05), train loss 0.00101, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:11:55 Training for epoch 230 done, starting evaluation
+2026-06-03 11:11:56 Epoch 230/400 (lr=1e-05), train loss 0.00113, valid loss 0.00786, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:11:56 Model performance:
+2026-06-03 11:11:56   metrics/test.rmse:          48.26
+2026-06-03 11:11:56   metrics/test.rmse_pcutoff:   9.44
+2026-06-03 11:11:56   metrics/test.mAP:           61.33
+2026-06-03 11:11:56   metrics/test.mAR:           64.62
+2026-06-03 11:12:03 Epoch 231/400 (lr=1e-05), train loss 0.00118, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:12:11 Epoch 232/400 (lr=1e-05), train loss 0.00115, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:12:18 Epoch 233/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:12:25 Epoch 234/400 (lr=1e-05), train loss 0.00111, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:12:33 Epoch 235/400 (lr=1e-05), train loss 0.00104, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:12:40 Epoch 236/400 (lr=1e-05), train loss 0.00102, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:12:47 Epoch 237/400 (lr=1e-05), train loss 0.00112, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:12:55 Epoch 238/400 (lr=1e-05), train loss 0.00097, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:13:02 Epoch 239/400 (lr=1e-05), train loss 0.00097, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:13:09 Training for epoch 240 done, starting evaluation
+2026-06-03 11:13:10 Epoch 240/400 (lr=1e-05), train loss 0.00103, valid loss 0.00789, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:13:10 Model performance:
+2026-06-03 11:13:10   metrics/test.rmse:          52.03
+2026-06-03 11:13:10   metrics/test.rmse_pcutoff:   9.58
+2026-06-03 11:13:10   metrics/test.mAP:           60.31
+2026-06-03 11:13:10   metrics/test.mAR:           63.85
+2026-06-03 11:13:17 Epoch 241/400 (lr=1e-05), train loss 0.00118, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:13:24 Epoch 242/400 (lr=1e-05), train loss 0.00104, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:13:32 Epoch 243/400 (lr=1e-05), train loss 0.00110, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:13:39 Epoch 244/400 (lr=1e-05), train loss 0.00096, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:13:46 Epoch 245/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:13:54 Epoch 246/400 (lr=1e-05), train loss 0.00105, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:14:01 Epoch 247/400 (lr=1e-05), train loss 0.00106, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:14:08 Epoch 248/400 (lr=1e-05), train loss 0.00102, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:14:15 Epoch 249/400 (lr=1e-05), train loss 0.00104, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:14:22 Training for epoch 250 done, starting evaluation
+2026-06-03 11:14:23 Epoch 250/400 (lr=1e-05), train loss 0.00106, valid loss 0.00783, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:14:23 Model performance:
+2026-06-03 11:14:23   metrics/test.rmse:          49.83
+2026-06-03 11:14:23   metrics/test.rmse_pcutoff:   9.44
+2026-06-03 11:14:23   metrics/test.mAP:           60.70
+2026-06-03 11:14:23   metrics/test.mAR:           63.85
+2026-06-03 11:14:30 Epoch 251/400 (lr=1e-05), train loss 0.00105, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:14:37 Epoch 252/400 (lr=1e-05), train loss 0.00107, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:14:44 Epoch 253/400 (lr=1e-05), train loss 0.00106, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:14:51 Epoch 254/400 (lr=1e-05), train loss 0.00101, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:14:59 Epoch 255/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:15:06 Epoch 256/400 (lr=1e-05), train loss 0.00109, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:15:14 Epoch 257/400 (lr=1e-05), train loss 0.00104, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:15:21 Epoch 258/400 (lr=1e-05), train loss 0.00115, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:15:28 Epoch 259/400 (lr=1e-05), train loss 0.00112, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:15:36 Training for epoch 260 done, starting evaluation
+2026-06-03 11:15:36 Epoch 260/400 (lr=1e-05), train loss 0.00109, valid loss 0.00786, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:15:36 Model performance:
+2026-06-03 11:15:36   metrics/test.rmse:          46.54
+2026-06-03 11:15:36   metrics/test.rmse_pcutoff:   9.54
+2026-06-03 11:15:36   metrics/test.mAP:           60.16
+2026-06-03 11:15:36   metrics/test.mAR:           63.08
+2026-06-03 11:15:43 Epoch 261/400 (lr=1e-05), train loss 0.00110, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:15:51 Epoch 262/400 (lr=1e-05), train loss 0.00106, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:15:58 Epoch 263/400 (lr=1e-05), train loss 0.00097, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:16:06 Epoch 264/400 (lr=1e-05), train loss 0.00111, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:16:13 Epoch 265/400 (lr=1e-05), train loss 0.00107, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:16:21 Epoch 266/400 (lr=1e-05), train loss 0.00109, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:16:28 Epoch 267/400 (lr=1e-05), train loss 0.00115, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:16:35 Epoch 268/400 (lr=1e-05), train loss 0.00107, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:16:42 Epoch 269/400 (lr=1e-05), train loss 0.00116, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:16:49 Training for epoch 270 done, starting evaluation
+2026-06-03 11:16:50 Epoch 270/400 (lr=1e-05), train loss 0.00102, valid loss 0.00793, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:16:50 Model performance:
+2026-06-03 11:16:50   metrics/test.rmse:          41.51
+2026-06-03 11:16:50   metrics/test.rmse_pcutoff:   8.95
+2026-06-03 11:16:50   metrics/test.mAP:           62.07
+2026-06-03 11:16:50   metrics/test.mAR:           65.38
+2026-06-03 11:16:57 Epoch 271/400 (lr=1e-05), train loss 0.00119, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:17:04 Epoch 272/400 (lr=1e-05), train loss 0.00109, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:17:12 Epoch 273/400 (lr=1e-05), train loss 0.00108, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:17:19 Epoch 274/400 (lr=1e-05), train loss 0.00110, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:17:26 Epoch 275/400 (lr=1e-05), train loss 0.00126, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:17:33 Epoch 276/400 (lr=1e-05), train loss 0.00108, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:17:40 Epoch 277/400 (lr=1e-05), train loss 0.00103, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:17:48 Epoch 278/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:17:54 Epoch 279/400 (lr=1e-05), train loss 0.00094, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:18:02 Training for epoch 280 done, starting evaluation
+2026-06-03 11:18:02 Epoch 280/400 (lr=1e-05), train loss 0.00101, valid loss 0.00782, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:18:02 Model performance:
+2026-06-03 11:18:02   metrics/test.rmse:          50.45
+2026-06-03 11:18:02   metrics/test.rmse_pcutoff:   9.82
+2026-06-03 11:18:02   metrics/test.mAP:           59.95
+2026-06-03 11:18:02   metrics/test.mAR:           63.08
+2026-06-03 11:18:09 Epoch 281/400 (lr=1e-05), train loss 0.00097, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:18:16 Epoch 282/400 (lr=1e-05), train loss 0.00114, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:18:23 Epoch 283/400 (lr=1e-05), train loss 0.00094, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:18:31 Epoch 284/400 (lr=1e-05), train loss 0.00115, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:18:38 Epoch 285/400 (lr=1e-05), train loss 0.00107, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:18:45 Epoch 286/400 (lr=1e-05), train loss 0.00100, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:18:52 Epoch 287/400 (lr=1e-05), train loss 0.00092, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:18:59 Epoch 288/400 (lr=1e-05), train loss 0.00100, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:19:06 Epoch 289/400 (lr=1e-05), train loss 0.00111, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:19:13 Training for epoch 290 done, starting evaluation
+2026-06-03 11:19:14 Epoch 290/400 (lr=1e-05), train loss 0.00107, valid loss 0.00790, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:19:14 Model performance:
+2026-06-03 11:19:14   metrics/test.rmse:          50.40
+2026-06-03 11:19:14   metrics/test.rmse_pcutoff:   9.70
+2026-06-03 11:19:14   metrics/test.mAP:           60.14
+2026-06-03 11:19:14   metrics/test.mAR:           63.08
+2026-06-03 11:19:21 Epoch 291/400 (lr=1e-05), train loss 0.00114, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:19:28 Epoch 292/400 (lr=1e-05), train loss 0.00104, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:19:35 Epoch 293/400 (lr=1e-05), train loss 0.00097, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:19:42 Epoch 294/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:19:50 Epoch 295/400 (lr=1e-05), train loss 0.00099, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:19:57 Epoch 296/400 (lr=1e-05), train loss 0.00116, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:20:04 Epoch 297/400 (lr=1e-05), train loss 0.00128, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:20:11 Epoch 298/400 (lr=1e-05), train loss 0.00106, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:20:19 Epoch 299/400 (lr=1e-05), train loss 0.00093, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:20:26 Training for epoch 300 done, starting evaluation
+2026-06-03 11:20:27 Epoch 300/400 (lr=1e-05), train loss 0.00134, valid loss 0.00785, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:20:27 Model performance:
+2026-06-03 11:20:27   metrics/test.rmse:          44.87
+2026-06-03 11:20:27   metrics/test.rmse_pcutoff:   9.71
+2026-06-03 11:20:27   metrics/test.mAP:           61.43
+2026-06-03 11:20:27   metrics/test.mAR:           64.62
+2026-06-03 11:20:34 Epoch 301/400 (lr=1e-05), train loss 0.00105, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:20:42 Epoch 302/400 (lr=1e-05), train loss 0.00112, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:20:49 Epoch 303/400 (lr=1e-05), train loss 0.00090, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:20:57 Epoch 304/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:21:04 Epoch 305/400 (lr=1e-05), train loss 0.00107, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:21:12 Epoch 306/400 (lr=1e-05), train loss 0.00102, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:21:19 Epoch 307/400 (lr=1e-05), train loss 0.00113, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:21:27 Epoch 308/400 (lr=1e-05), train loss 0.00108, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:21:34 Epoch 309/400 (lr=1e-05), train loss 0.00094, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:21:41 Training for epoch 310 done, starting evaluation
+2026-06-03 11:21:42 Epoch 310/400 (lr=1e-05), train loss 0.00103, valid loss 0.00791, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:21:42 Model performance:
+2026-06-03 11:21:42   metrics/test.rmse:          51.08
+2026-06-03 11:21:42   metrics/test.rmse_pcutoff:   9.01
+2026-06-03 11:21:42   metrics/test.mAP:           60.62
+2026-06-03 11:21:42   metrics/test.mAR:           63.85
+2026-06-03 11:21:49 Epoch 311/400 (lr=1e-05), train loss 0.00103, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:21:56 Epoch 312/400 (lr=1e-05), train loss 0.00095, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:22:03 Epoch 313/400 (lr=1e-05), train loss 0.00110, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:22:10 Epoch 314/400 (lr=1e-05), train loss 0.00103, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:22:18 Epoch 315/400 (lr=1e-05), train loss 0.00100, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:22:25 Epoch 316/400 (lr=1e-05), train loss 0.00103, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:22:33 Epoch 317/400 (lr=1e-05), train loss 0.00102, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:22:40 Epoch 318/400 (lr=1e-05), train loss 0.00094, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:22:47 Epoch 319/400 (lr=1e-05), train loss 0.00099, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:22:54 Training for epoch 320 done, starting evaluation
+2026-06-03 11:22:55 Epoch 320/400 (lr=1e-05), train loss 0.00107, valid loss 0.00789, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:22:55 Model performance:
+2026-06-03 11:22:55   metrics/test.rmse:          51.20
+2026-06-03 11:22:55   metrics/test.rmse_pcutoff:   9.21
+2026-06-03 11:22:55   metrics/test.mAP:           60.58
+2026-06-03 11:22:55   metrics/test.mAR:           64.62
+2026-06-03 11:23:02 Epoch 321/400 (lr=1e-05), train loss 0.00097, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:23:10 Epoch 322/400 (lr=1e-05), train loss 0.00095, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:23:17 Epoch 323/400 (lr=1e-05), train loss 0.00118, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:23:24 Epoch 324/400 (lr=1e-05), train loss 0.00098, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:23:32 Epoch 325/400 (lr=1e-05), train loss 0.00109, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:23:39 Epoch 326/400 (lr=1e-05), train loss 0.00100, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:23:46 Epoch 327/400 (lr=1e-05), train loss 0.00108, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:23:53 Epoch 328/400 (lr=1e-05), train loss 0.00087, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:24:00 Epoch 329/400 (lr=1e-05), train loss 0.00098, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:24:07 Training for epoch 330 done, starting evaluation
+2026-06-03 11:24:08 Epoch 330/400 (lr=1e-05), train loss 0.00102, valid loss 0.00790, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:24:08 Model performance:
+2026-06-03 11:24:08   metrics/test.rmse:          51.95
+2026-06-03 11:24:08   metrics/test.rmse_pcutoff:   8.93
+2026-06-03 11:24:08   metrics/test.mAP:           56.59
+2026-06-03 11:24:08   metrics/test.mAR:           60.00
+2026-06-03 11:24:15 Epoch 331/400 (lr=1e-05), train loss 0.00102, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:24:22 Epoch 332/400 (lr=1e-05), train loss 0.00097, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:24:30 Epoch 333/400 (lr=1e-05), train loss 0.00108, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:24:37 Epoch 334/400 (lr=1e-05), train loss 0.00103, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:24:44 Epoch 335/400 (lr=1e-05), train loss 0.00112, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:24:51 Epoch 336/400 (lr=1e-05), train loss 0.00107, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:24:58 Epoch 337/400 (lr=1e-05), train loss 0.00114, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:25:06 Epoch 338/400 (lr=1e-05), train loss 0.00101, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:25:13 Epoch 339/400 (lr=1e-05), train loss 0.00104, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:25:20 Training for epoch 340 done, starting evaluation
+2026-06-03 11:25:20 Epoch 340/400 (lr=1e-05), train loss 0.00104, valid loss 0.00780, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:25:20 Model performance:
+2026-06-03 11:25:20   metrics/test.rmse:          57.08
+2026-06-03 11:25:20   metrics/test.rmse_pcutoff:   9.00
+2026-06-03 11:25:20   metrics/test.mAP:           56.92
+2026-06-03 11:25:20   metrics/test.mAR:           60.77
+2026-06-03 11:25:28 Epoch 341/400 (lr=1e-05), train loss 0.00086, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:25:35 Epoch 342/400 (lr=1e-05), train loss 0.00098, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:25:42 Epoch 343/400 (lr=1e-05), train loss 0.00105, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:25:49 Epoch 344/400 (lr=1e-05), train loss 0.00097, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:25:57 Epoch 345/400 (lr=1e-05), train loss 0.00105, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:26:04 Epoch 346/400 (lr=1e-05), train loss 0.00106, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:26:11 Epoch 347/400 (lr=1e-05), train loss 0.00103, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:26:18 Epoch 348/400 (lr=1e-05), train loss 0.00106, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:26:26 Epoch 349/400 (lr=1e-05), train loss 0.00087, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:26:33 Training for epoch 350 done, starting evaluation
+2026-06-03 11:26:34 Epoch 350/400 (lr=1e-05), train loss 0.00114, valid loss 0.00792, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:26:34 Model performance:
+2026-06-03 11:26:34   metrics/test.rmse:          59.26
+2026-06-03 11:26:34   metrics/test.rmse_pcutoff:   8.69
+2026-06-03 11:26:34   metrics/test.mAP:           56.90
+2026-06-03 11:26:34   metrics/test.mAR:           60.00
+2026-06-03 11:26:41 Epoch 351/400 (lr=1e-05), train loss 0.00104, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:26:48 Epoch 352/400 (lr=1e-05), train loss 0.00093, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:26:56 Epoch 353/400 (lr=1e-05), train loss 0.00101, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:27:03 Epoch 354/400 (lr=1e-05), train loss 0.00096, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:27:10 Epoch 355/400 (lr=1e-05), train loss 0.00083, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:27:18 Epoch 356/400 (lr=1e-05), train loss 0.00107, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:27:25 Epoch 357/400 (lr=1e-05), train loss 0.00099, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:27:33 Epoch 358/400 (lr=1e-05), train loss 0.00091, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:27:40 Epoch 359/400 (lr=1e-05), train loss 0.00080, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:27:47 Training for epoch 360 done, starting evaluation
+2026-06-03 11:27:48 Epoch 360/400 (lr=1e-05), train loss 0.00111, valid loss 0.00785, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:27:48 Model performance:
+2026-06-03 11:27:48   metrics/test.rmse:          50.00
+2026-06-03 11:27:48   metrics/test.rmse_pcutoff:   8.66
+2026-06-03 11:27:48   metrics/test.mAP:           59.75
+2026-06-03 11:27:48   metrics/test.mAR:           63.08
+2026-06-03 11:27:55 Epoch 361/400 (lr=1e-05), train loss 0.00096, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:28:02 Epoch 362/400 (lr=1e-05), train loss 0.00090, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:28:09 Epoch 363/400 (lr=1e-05), train loss 0.00110, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:28:16 Epoch 364/400 (lr=1e-05), train loss 0.00102, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:28:24 Epoch 365/400 (lr=1e-05), train loss 0.00101, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:28:31 Epoch 366/400 (lr=1e-05), train loss 0.00095, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:28:38 Epoch 367/400 (lr=1e-05), train loss 0.00114, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:28:46 Epoch 368/400 (lr=1e-05), train loss 0.00099, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:28:53 Epoch 369/400 (lr=1e-05), train loss 0.00108, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:29:00 Training for epoch 370 done, starting evaluation
+2026-06-03 11:29:00 Epoch 370/400 (lr=1e-05), train loss 0.00101, valid loss 0.00783, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:29:00 Model performance:
+2026-06-03 11:29:00   metrics/test.rmse:          57.68
+2026-06-03 11:29:00   metrics/test.rmse_pcutoff:   8.58
+2026-06-03 11:29:00   metrics/test.mAP:           59.95
+2026-06-03 11:29:00   metrics/test.mAR:           63.08
+2026-06-03 11:29:08 Epoch 371/400 (lr=1e-05), train loss 0.00094, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:29:15 Epoch 372/400 (lr=1e-05), train loss 0.00098, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:29:22 Epoch 373/400 (lr=1e-05), train loss 0.00101, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:29:29 Epoch 374/400 (lr=1e-05), train loss 0.00099, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:29:36 Epoch 375/400 (lr=1e-05), train loss 0.00097, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:29:44 Epoch 376/400 (lr=1e-05), train loss 0.00092, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:29:51 Epoch 377/400 (lr=1e-05), train loss 0.00095, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:29:58 Epoch 378/400 (lr=1e-05), train loss 0.00091, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:30:05 Epoch 379/400 (lr=1e-05), train loss 0.00099, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:30:12 Training for epoch 380 done, starting evaluation
+2026-06-03 11:30:13 Epoch 380/400 (lr=1e-05), train loss 0.00113, valid loss 0.00789, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:30:13 Model performance:
+2026-06-03 11:30:13   metrics/test.rmse:          52.27
+2026-06-03 11:30:13   metrics/test.rmse_pcutoff:   8.91
+2026-06-03 11:30:13   metrics/test.mAP:           60.31
+2026-06-03 11:30:13   metrics/test.mAR:           63.85
+2026-06-03 11:30:20 Epoch 381/400 (lr=1e-05), train loss 0.00089, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:30:28 Epoch 382/400 (lr=1e-05), train loss 0.00097, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:30:35 Epoch 383/400 (lr=1e-05), train loss 0.00102, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:30:42 Epoch 384/400 (lr=1e-05), train loss 0.00094, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:30:50 Epoch 385/400 (lr=1e-05), train loss 0.00104, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:30:57 Epoch 386/400 (lr=1e-05), train loss 0.00083, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:31:04 Epoch 387/400 (lr=1e-05), train loss 0.00104, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:31:12 Epoch 388/400 (lr=1e-05), train loss 0.00094, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:31:19 Epoch 389/400 (lr=1e-05), train loss 0.00091, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:31:27 Training for epoch 390 done, starting evaluation
+2026-06-03 11:31:27 Epoch 390/400 (lr=1e-05), train loss 0.00105, valid loss 0.00788, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:31:27 Model performance:
+2026-06-03 11:31:27   metrics/test.rmse:          47.68
+2026-06-03 11:31:27   metrics/test.rmse_pcutoff:   9.30
+2026-06-03 11:31:27   metrics/test.mAP:           60.18
+2026-06-03 11:31:27   metrics/test.mAR:           63.85
+2026-06-03 11:31:34 Epoch 391/400 (lr=1e-05), train loss 0.00099, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:31:42 Epoch 392/400 (lr=1e-05), train loss 0.00107, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:31:49 Epoch 393/400 (lr=1e-05), train loss 0.00090, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:31:57 Epoch 394/400 (lr=1e-05), train loss 0.00092, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:32:04 Epoch 395/400 (lr=1e-05), train loss 0.00086, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:32:11 Epoch 396/400 (lr=1e-05), train loss 0.00100, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:32:19 Epoch 397/400 (lr=1e-05), train loss 0.00099, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:32:26 Epoch 398/400 (lr=1e-05), train loss 0.00098, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:32:34 Epoch 399/400 (lr=1e-05), train loss 0.00079, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:32:42 Training for epoch 400 done, starting evaluation
+2026-06-03 11:32:42 Epoch 400/400 (lr=1e-05), train loss 0.00089, valid loss 0.00789, GPU: 2958.0/12287.5 MiB
+2026-06-03 11:32:42 Model performance:
+2026-06-03 11:32:42   metrics/test.rmse:          50.55
+2026-06-03 11:32:42   metrics/test.rmse_pcutoff:   8.62
+2026-06-03 11:32:42   metrics/test.mAP:           60.00
+2026-06-03 11:32:42   metrics/test.mAR:           63.08

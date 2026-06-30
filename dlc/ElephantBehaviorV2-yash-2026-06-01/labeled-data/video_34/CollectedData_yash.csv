@@ -1,0 +1,4 @@
+scorer,,,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash,yash
+bodyparts,,,head,head,trunk_base,trunk_base,trunk_tip,trunk_tip,left_ear,left_ear,right_ear,right_ear,body_center,body_center,front_left_foot,front_left_foot,front_right_foot,front_right_foot,rear_left_foot,rear_left_foot,rear_right_foot,rear_right_foot,tail_base,tail_base
+coords,,,x,y,x,y,x,y,x,y,x,y,x,y,x,y,x,y,x,y,x,y,x,y
+labeled-data,video_34,img0678.png,114.17919629684192,245.5659475872008,126.74004902390462,289.04582241164854,153.3110836388449,317.54929590767534,66.83444371022105,263.44100723725154,153.3110836388449,256.1943614331769,,,119.01029349955834,382.28599842407533,143.1657795131404,399.1948386335828,,,,,,
