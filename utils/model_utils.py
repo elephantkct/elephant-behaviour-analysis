@@ -8,6 +8,21 @@ from __future__ import annotations
 import numpy as np
 
 
+def _patch_lr_compat(pipeline) -> None:
+    """
+    Add missing sklearn attributes to LogisticRegression objects after joblib load.
+
+    sklearn 1.8.0 removed 'multi_class' from the fitted LR object.
+    Older sklearn versions (< 1.8) still access self.multi_class in predict_proba,
+    causing AttributeError when loading a model trained with 1.8.0 into an older env.
+    Setting multi_class='auto' restores the expected attribute without changing behaviour.
+    """
+    for _, estimator in getattr(pipeline, 'steps', []):
+        if type(estimator).__name__ == 'LogisticRegression':
+            if not hasattr(estimator, 'multi_class'):
+                estimator.multi_class = 'auto'
+
+
 class FoldBaggedModel:
     """
     Ensemble of N sklearn models trained on different GroupKFold folds.
@@ -24,6 +39,8 @@ class FoldBaggedModel:
         self.named_steps  = getattr(self._best_fold, "named_steps", {})
 
     def predict_proba(self, X) -> np.ndarray:
+        for m in self.fold_models_:
+            _patch_lr_compat(m)
         probs = np.array([m.predict_proba(X) for m in self.fold_models_])
         return np.mean(probs, axis=0)
 
