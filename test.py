@@ -16,11 +16,24 @@ import joblib
 
 sys.path.insert(0, ".")
 
-POSE_CSV    = r"pose_csvs\video01_pose.csv"
-MODEL_PATH  = r"models\task1\task1_best_model.joblib"
-LE_PATH     = r"models\task1\task1_label_encoder.joblib"
-FEAT_PATH   = r"models\task1\task1_feature_names.json"
-FPS         = 30.0
+from pathlib import Path
+from config import ROOT, MODEL_DIR, POSE_DIR
+
+POSE_CSV   = POSE_DIR / "video01_pose.csv"
+MODEL_PATH = MODEL_DIR / "task1" / "task1_best_model.joblib"
+LE_PATH    = MODEL_DIR / "task1" / "task1_label_encoder.joblib"
+FEAT_PATH  = MODEL_DIR / "task1" / "task1_feature_names.json"
+FPS        = 30.0
+
+# ── Pre-flight: show resolved paths and confirm files exist ───────────────────
+print("=== PATH CHECK ===")
+print(f"ROOT      : {ROOT}")
+print(f"MODEL_DIR : {MODEL_DIR}")
+print(f"POSE_CSV  : {POSE_CSV}")
+for label, p in [("model", MODEL_PATH), ("label_enc", LE_PATH),
+                  ("feat_names", FEAT_PATH), ("pose_csv", POSE_CSV)]:
+    status = "OK" if Path(p).exists() else "MISSING <<<"
+    print(f"  {label:<12} {status}  {p}")
 
 
 def section(title):

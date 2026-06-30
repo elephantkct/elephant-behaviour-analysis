@@ -18,7 +18,7 @@ LABEL_DIR     = ROOT / "labels"
 
 # ─── OUTPUT DIRECTORIES ──────────────────────────────────────────────────────
 OUTPUT_DIR   = ROOT / "outputs"
-MODEL_DIR    = OUTPUT_DIR / "models"
+MODEL_DIR    = ROOT / "models"          # service models live at root/models/, not outputs/models/
 DATASET_DIR  = OUTPUT_DIR / "datasets"
 PREDICT_DIR  = OUTPUT_DIR / "predictions"
 EDA_DIR      = OUTPUT_DIR / "eda"
